@@ -1,0 +1,104 @@
+{
+    "cases": [
+        {
+            "id": "pluralize-ru-upstream-test",
+            "fn": "pluralize",
+            "input": "1 {день|дня|дней} 2 {час|часа|часов} 5 {минута|минуты|минут}"
+        },
+        {
+            "id": "pluralize-en-upstream-test",
+            "fn": "pluralize",
+            "input": "1 {day|days} 2 {hour|hours} 5 {minute|minutes}"
+        },
+        {
+            "id": "pluralize-ru-zero",
+            "fn": "pluralize",
+            "input": "0 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-one",
+            "fn": "pluralize",
+            "input": "1 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-two",
+            "fn": "pluralize",
+            "input": "2 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-four",
+            "fn": "pluralize",
+            "input": "4 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-five",
+            "fn": "pluralize",
+            "input": "5 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-eleven",
+            "fn": "pluralize",
+            "input": "11 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-fourteen",
+            "fn": "pluralize",
+            "input": "14 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-nineteen",
+            "fn": "pluralize",
+            "input": "19 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-twenty",
+            "fn": "pluralize",
+            "input": "20 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-twenty-two",
+            "fn": "pluralize",
+            "input": "22 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-twenty-five",
+            "fn": "pluralize",
+            "input": "25 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-101",
+            "fn": "pluralize",
+            "input": "101 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-ru-111",
+            "fn": "pluralize",
+            "input": "111 {минуту|минуты|минут}"
+        },
+        {
+            "id": "pluralize-en-zero",
+            "fn": "pluralize",
+            "input": "0 {day|days}"
+        },
+        {
+            "id": "pluralize-en-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {day|days}"
+        },
+        {
+            "id": "pluralize-no-placeholders",
+            "fn": "pluralize",
+            "input": "Every minute at 12:00am"
+        },
+        {
+            "id": "pluralize-duplicate-forms",
+            "fn": "pluralize",
+            "input": "1 {day|days} and 5 {day|days}"
+        }
+    ]
+}

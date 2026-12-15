@@ -1,0 +1,1239 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "lorisleiva/cron-translator": "v0.5.2"
+        }
+    },
+    "group": "core",
+    "cases": [
+        {
+            "id": "every-once-00-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute"
+            }
+        },
+        {
+            "id": "every-once-01-sundays",
+            "fn": "translate",
+            "expression": "* * * * 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays"
+            }
+        },
+        {
+            "id": "every-once-02-january",
+            "fn": "translate",
+            "expression": "* * * 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January"
+            }
+        },
+        {
+            "id": "every-once-03-sundays-january",
+            "fn": "translate",
+            "expression": "* * * 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on January"
+            }
+        },
+        {
+            "id": "every-once-04-first-of-month",
+            "fn": "translate",
+            "expression": "* * 1 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on the 1st of every month"
+            }
+        },
+        {
+            "id": "every-once-05-sundays-first-of-month",
+            "fn": "translate",
+            "expression": "* * 1 * 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on the 1st of every month"
+            }
+        },
+        {
+            "id": "every-once-06-january-first",
+            "fn": "translate",
+            "expression": "* * 1 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January the 1st"
+            }
+        },
+        {
+            "id": "every-once-07-sundays-january-first",
+            "fn": "translate",
+            "expression": "* * 1 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on January the 1st"
+            }
+        },
+        {
+            "id": "every-once-08-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 12am"
+            }
+        },
+        {
+            "id": "every-once-09-sundays-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * * 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays at 12am"
+            }
+        },
+        {
+            "id": "every-once-10-january-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January at 12am"
+            }
+        },
+        {
+            "id": "every-once-11-sundays-january-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on January at 12am"
+            }
+        },
+        {
+            "id": "every-once-12-first-of-month-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on the 1st of every month at 12am"
+            }
+        },
+        {
+            "id": "every-once-13-sundays-first-of-month-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 * 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on the 1st of every month at 12am"
+            }
+        },
+        {
+            "id": "every-once-14-january-first-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January the 1st at 12am"
+            }
+        },
+        {
+            "id": "every-once-15-sundays-january-first-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Sundays on January the 1st at 12am"
+            }
+        },
+        {
+            "id": "every-once-16-once-an-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "every-once-17-once-an-hour-sundays",
+            "fn": "translate",
+            "expression": "0 * * * 0",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on Sundays"
+            }
+        },
+        {
+            "id": "every-once-18-once-an-hour-january",
+            "fn": "translate",
+            "expression": "0 * * 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on January"
+            }
+        },
+        {
+            "id": "every-once-19-once-an-hour-sundays-january",
+            "fn": "translate",
+            "expression": "0 * * 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on Sundays on January"
+            }
+        },
+        {
+            "id": "every-once-20-once-an-hour-first-of-month",
+            "fn": "translate",
+            "expression": "0 * 1 * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on the 1st of every month"
+            }
+        },
+        {
+            "id": "every-once-21-once-an-hour-sundays-first-of-month",
+            "fn": "translate",
+            "expression": "0 * 1 * 0",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on Sundays on the 1st of every month"
+            }
+        },
+        {
+            "id": "every-once-22-once-an-hour-january-first",
+            "fn": "translate",
+            "expression": "0 * 1 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on January the 1st"
+            }
+        },
+        {
+            "id": "every-once-23-once-an-hour-sundays-january-first",
+            "fn": "translate",
+            "expression": "0 * 1 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour on Sundays on January the 1st"
+            }
+        },
+        {
+            "id": "every-once-24-every-day-12am",
+            "fn": "translate",
+            "expression": "0 0 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-25-every-sunday-12am",
+            "fn": "translate",
+            "expression": "0 0 * * 0",
+            "out": {
+                "ok": true,
+                "translation": "Every Sunday at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-26-every-day-january-12am",
+            "fn": "translate",
+            "expression": "0 0 * 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every day on January at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-27-every-sunday-january-12am",
+            "fn": "translate",
+            "expression": "0 0 * 1 0",
+            "out": {
+                "ok": true,
+                "translation": "Every Sunday on January at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-28-first-of-every-month-12am",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "out": {
+                "ok": true,
+                "translation": "The 1st of every month at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-29-first-of-every-month-sundays-12am",
+            "fn": "translate",
+            "expression": "0 0 1 * 0",
+            "out": {
+                "ok": true,
+                "translation": "The 1st of every month on Sundays at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-30-every-year-january-first-12am",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every year on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "every-once-31-sundays-january-first-12am",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "out": {
+                "ok": true,
+                "translation": "On Sundays on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "realistic-noon-jan-1",
+            "fn": "translate",
+            "expression": "0 12 1 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every year on January the 1st at 12:00pm"
+            }
+        },
+        {
+            "id": "realistic-mondays-3pm",
+            "fn": "translate",
+            "expression": "* 15 * * 1",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Mondays at 3pm"
+            }
+        },
+        {
+            "id": "realistic-jan-3rd",
+            "fn": "translate",
+            "expression": "* * 3 1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January the 3rd"
+            }
+        },
+        {
+            "id": "realistic-mondays-april",
+            "fn": "translate",
+            "expression": "* * * 4 1",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on Mondays on April"
+            }
+        },
+        {
+            "id": "realistic-mondays-april-22nd-310pm",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "out": {
+                "ok": true,
+                "translation": "On Mondays on April the 22nd at 3:10pm"
+            }
+        },
+        {
+            "id": "realistic-daily-1030pm",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 10:30pm"
+            }
+        },
+        {
+            "id": "realistic-daily-9am",
+            "fn": "translate",
+            "expression": "0 9 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 9:00am"
+            }
+        },
+        {
+            "id": "realistic-monday-4pm",
+            "fn": "translate",
+            "expression": "0 16 * * 1",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 4:00pm"
+            }
+        },
+        {
+            "id": "realistic-minute-zero-pad",
+            "fn": "translate",
+            "expression": "5 9 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 9:05am"
+            }
+        },
+        {
+            "id": "realistic-sunday-as-7",
+            "fn": "translate",
+            "expression": "0 0 * * 7",
+            "out": {
+                "ok": true,
+                "translation": "Every Sunday at 12:00am"
+            }
+        },
+        {
+            "id": "realistic-complex-readme",
+            "fn": "translate",
+            "expression": "1,2 0 */2 1,2 *",
+            "out": {
+                "ok": true,
+                "translation": "Twice an hour every 2 days 2 months a year at 12am"
+            }
+        },
+        {
+            "id": "multiple-2-hours-list",
+            "fn": "translate",
+            "expression": "* 8,18 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 2 hours a day"
+            }
+        },
+        {
+            "id": "multiple-3-hours-list",
+            "fn": "translate",
+            "expression": "* 8,18,20 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 3 hours a day"
+            }
+        },
+        {
+            "id": "multiple-20-hours-range",
+            "fn": "translate",
+            "expression": "* 1-20 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 20 hours a day"
+            }
+        },
+        {
+            "id": "multiple-twice-an-hour",
+            "fn": "translate",
+            "expression": "0,30 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice an hour"
+            }
+        },
+        {
+            "id": "multiple-twice-an-hour-5-hours",
+            "fn": "translate",
+            "expression": "0,30 1-5 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice an hour 5 hours a day"
+            }
+        },
+        {
+            "id": "multiple-5-times-a-day",
+            "fn": "translate",
+            "expression": "0 1-5 * * *",
+            "out": {
+                "ok": true,
+                "translation": "5 times a day"
+            }
+        },
+        {
+            "id": "multiple-every-minute-5-hours",
+            "fn": "translate",
+            "expression": "* 1-5 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 5 hours a day"
+            }
+        },
+        {
+            "id": "multiple-5-days-a-month",
+            "fn": "translate",
+            "expression": "0 1 1-5 * *",
+            "out": {
+                "ok": true,
+                "translation": "5 days a month at 1:00am"
+            }
+        },
+        {
+            "id": "multiple-5-days-2-months",
+            "fn": "translate",
+            "expression": "0 1 1-5 5,6 *",
+            "out": {
+                "ok": true,
+                "translation": "5 days a month 2 months a year at 1:00am"
+            }
+        },
+        {
+            "id": "multiple-2-months-on-5th",
+            "fn": "translate",
+            "expression": "0 1 5 5,6 *",
+            "out": {
+                "ok": true,
+                "translation": "2 months a year on the 5th at 1:00am"
+            }
+        },
+        {
+            "id": "multiple-5th-4-days-a-week",
+            "fn": "translate",
+            "expression": "0 1 5 * 1-4",
+            "out": {
+                "ok": true,
+                "translation": "The 5th of every month 4 days a week at 1:00am"
+            }
+        },
+        {
+            "id": "multiple-weekday-range",
+            "fn": "translate",
+            "expression": "0 0 * * 1-5",
+            "out": {
+                "ok": true,
+                "translation": "Every day 5 days a week at 12:00am"
+            }
+        },
+        {
+            "id": "multiple-range-of-one-hour",
+            "fn": "translate",
+            "expression": "* 8-8 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 8am"
+            }
+        },
+        {
+            "id": "multiple-range-of-one-month",
+            "fn": "translate",
+            "expression": "* * * 1-1 *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on January"
+            }
+        },
+        {
+            "id": "multiple-inverted-range-hour",
+            "fn": "translate",
+            "expression": "* 5-2 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 5am"
+            }
+        },
+        {
+            "id": "weekday-discrete-two",
+            "fn": "translate",
+            "expression": "0 9 * * 1,4",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday and Thursday at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-three",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday, Wednesday and Friday at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-sat-sun-zero",
+            "fn": "translate",
+            "expression": "0 10 * * 6,0",
+            "out": {
+                "ok": true,
+                "translation": "Every Saturday and Sunday at 10:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-sun-sat",
+            "fn": "translate",
+            "expression": "0 10 * * 0,6",
+            "out": {
+                "ok": true,
+                "translation": "Every Sunday and Saturday at 10:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-mon-sun-seven",
+            "fn": "translate",
+            "expression": "0 9 * * 1,7",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday and Sunday at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-dropped-day",
+            "fn": "translate",
+            "expression": "* * * * 1,3,5",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 3 days a week"
+            }
+        },
+        {
+            "id": "weekday-discrete-with-once-dom",
+            "fn": "translate",
+            "expression": "0 9 1 * 1,4",
+            "out": {
+                "ok": true,
+                "translation": "The 1st of every month 2 days a week at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-ignores-out-of-range",
+            "fn": "translate",
+            "expression": "0 0 * * 1,8",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 12:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-all-out-of-range",
+            "fn": "translate",
+            "expression": "0 0 * * 8,9",
+            "out": {
+                "ok": true,
+                "translation": "Every  at 12:00am"
+            }
+        },
+        {
+            "id": "increment-every-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 2 minutes"
+            }
+        },
+        {
+            "id": "increment-offset-min",
+            "fn": "translate",
+            "expression": "1/2 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 2 minutes"
+            }
+        },
+        {
+            "id": "increment-list-min",
+            "fn": "translate",
+            "expression": "1,3/4 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice every 4 minutes"
+            }
+        },
+        {
+            "id": "increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "3 times every 5 minutes"
+            }
+        },
+        {
+            "id": "increment-min-at-2pm",
+            "fn": "translate",
+            "expression": "*/2 14 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 2 minutes at 2pm"
+            }
+        },
+        {
+            "id": "increment-once-hour-every-2-days",
+            "fn": "translate",
+            "expression": "0 * */2 * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour every 2 days"
+            }
+        },
+        {
+            "id": "increment-every-min-every-2-days",
+            "fn": "translate",
+            "expression": "* * */2 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute every 2 days"
+            }
+        },
+        {
+            "id": "increment-once-every-2-hours",
+            "fn": "translate",
+            "expression": "0 */2 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once every 2 hours"
+            }
+        },
+        {
+            "id": "increment-twice-every-5-hours",
+            "fn": "translate",
+            "expression": "0 1,2/5 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice every 5 hours"
+            }
+        },
+        {
+            "id": "increment-every-min-2-hours-out-of-5",
+            "fn": "translate",
+            "expression": "* 1,2/5 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute 2 hours out of 5"
+            }
+        },
+        {
+            "id": "increment-every-day-every-4-months",
+            "fn": "translate",
+            "expression": "0 0 * */4 *",
+            "out": {
+                "ok": true,
+                "translation": "Every day every 4 months at 12:00am"
+            }
+        },
+        {
+            "id": "increment-chained-hours",
+            "fn": "translate",
+            "expression": "* */2 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute of every 2 hours"
+            }
+        },
+        {
+            "id": "increment-chained-hours-on-day",
+            "fn": "translate",
+            "expression": "* 1/3 2 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute of every 3 hours on the 2nd of every month"
+            }
+        },
+        {
+            "id": "increment-dom-multiple-per-increment",
+            "fn": "translate",
+            "expression": "0 0 1-3/5 * *",
+            "out": {
+                "ok": true,
+                "translation": "3 days out of 5 at 12:00am"
+            }
+        },
+        {
+            "id": "increment-months-multiple-per-increment-php-quirk",
+            "fn": "translate",
+            "expression": "0 0 1 1-3/5 *",
+            "out": {
+                "ok": true,
+                "translation": "3 months out of 3 on the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "increment-dow-every-2",
+            "fn": "translate",
+            "expression": "0 0 * * */2",
+            "out": {
+                "ok": true,
+                "translation": "Every day every 2 days of the week at 12:00am"
+            }
+        },
+        {
+            "id": "increment-dow-multiple-per-increment",
+            "fn": "translate",
+            "expression": "0 0 * * 1-3/2",
+            "out": {
+                "ok": true,
+                "translation": "Every day 3 days of the week out of 2 at 12:00am"
+            }
+        },
+        {
+            "id": "increment-once-every-2-hours-monday",
+            "fn": "translate",
+            "expression": "0 */2 * * 1",
+            "out": {
+                "ok": true,
+                "translation": "Once every 2 hours on Mondays"
+            }
+        },
+        {
+            "id": "macro-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "out": {
+                "ok": true,
+                "translation": "Run once at startup"
+            }
+        },
+        {
+            "id": "macro-yearly",
+            "fn": "translate",
+            "expression": "@yearly",
+            "out": {
+                "ok": true,
+                "translation": "Every year on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "macro-annually",
+            "fn": "translate",
+            "expression": "@annually",
+            "out": {
+                "ok": true,
+                "translation": "Every year on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "macro-monthly",
+            "fn": "translate",
+            "expression": "@monthly",
+            "out": {
+                "ok": true,
+                "translation": "The 1st of every month at 12:00am"
+            }
+        },
+        {
+            "id": "macro-weekly",
+            "fn": "translate",
+            "expression": "@weekly",
+            "out": {
+                "ok": true,
+                "translation": "Every Sunday at 12:00am"
+            }
+        },
+        {
+            "id": "macro-daily",
+            "fn": "translate",
+            "expression": "@daily",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:00am"
+            }
+        },
+        {
+            "id": "macro-midnight",
+            "fn": "translate",
+            "expression": "@midnight",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:00am"
+            }
+        },
+        {
+            "id": "macro-hourly",
+            "fn": "translate",
+            "expression": "@hourly",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "time-12h-1030pm",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 10:30pm"
+            }
+        },
+        {
+            "id": "time-24h-2230",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 22:30"
+            }
+        },
+        {
+            "id": "time-12h-6am-no-min",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 6am"
+            }
+        },
+        {
+            "id": "time-24h-600-no-min",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 6:00"
+            }
+        },
+        {
+            "id": "time-12h-midnight-0005",
+            "fn": "translate",
+            "expression": "5 0 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:05am"
+            }
+        },
+        {
+            "id": "time-24h-midnight-0005",
+            "fn": "translate",
+            "expression": "5 0 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 0:05"
+            }
+        },
+        {
+            "id": "time-12h-noon-1205",
+            "fn": "translate",
+            "expression": "5 12 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:05pm"
+            }
+        },
+        {
+            "id": "time-24h-noon-1205",
+            "fn": "translate",
+            "expression": "5 12 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 12:05"
+            }
+        },
+        {
+            "id": "time-12h-noon-no-min",
+            "fn": "translate",
+            "expression": "* 12 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 12pm"
+            }
+        },
+        {
+            "id": "time-24h-noon-no-min",
+            "fn": "translate",
+            "expression": "* 12 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 12:00"
+            }
+        },
+        {
+            "id": "time-12h-midnight-no-min",
+            "fn": "translate",
+            "expression": "* 0 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 12am"
+            }
+        },
+        {
+            "id": "time-24h-midnight-no-min",
+            "fn": "translate",
+            "expression": "* 0 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 0:00"
+            }
+        },
+        {
+            "id": "time-12h-1300",
+            "fn": "translate",
+            "expression": "0 13 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 1:00pm"
+            }
+        },
+        {
+            "id": "time-24h-1300",
+            "fn": "translate",
+            "expression": "0 13 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 13:00"
+            }
+        },
+        {
+            "id": "edge-extra-sixth-field-ignored",
+            "fn": "translate",
+            "expression": "* * * * * extra",
+            "out": {
+                "ok": true,
+                "translation": "Every minute"
+            }
+        },
+        {
+            "id": "edge-zero-step",
+            "fn": "translate",
+            "expression": "*/0 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 0 minutes"
+            }
+        },
+        {
+            "id": "edge-hour-25-12h",
+            "fn": "translate",
+            "expression": "0 25 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 1:00pm"
+            }
+        },
+        {
+            "id": "edge-hour-25-24h",
+            "fn": "translate",
+            "expression": "0 25 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 25:00"
+            }
+        },
+        {
+            "id": "edge-minute-99",
+            "fn": "translate",
+            "expression": "99 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "edge-dom-32",
+            "fn": "translate",
+            "expression": "0 0 32 * *",
+            "out": {
+                "ok": true,
+                "translation": "The 32th of every month at 12:00am"
+            }
+        },
+        {
+            "id": "edge-trailing-space",
+            "fn": "translate",
+            "expression": "0 0 32 * * ",
+            "out": {
+                "ok": true,
+                "translation": "The 32th of every month at 12:00am"
+            }
+        },
+        {
+            "id": "parse-type-every",
+            "fn": "parse_type",
+            "field": "*",
+            "out": {
+                "ok": true,
+                "type": "Every",
+                "value": null,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-once-zero",
+            "fn": "parse_type",
+            "field": "0",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 0,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-once-fifteen",
+            "fn": "parse_type",
+            "field": "15",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 15,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-multiple-list",
+            "fn": "parse_type",
+            "field": "1,2,5",
+            "out": {
+                "ok": true,
+                "type": "Multiple",
+                "value": null,
+                "count": 3,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-multiple-range",
+            "fn": "parse_type",
+            "field": "1-5",
+            "out": {
+                "ok": true,
+                "type": "Multiple",
+                "value": null,
+                "count": 5,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-range-of-one",
+            "fn": "parse_type",
+            "field": "8-8",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 8,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-inverted-range",
+            "fn": "parse_type",
+            "field": "5-2",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 5,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-increment-every",
+            "fn": "parse_type",
+            "field": "*/2",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 1,
+                "increment": 2
+            }
+        },
+        {
+            "id": "parse-type-increment-once",
+            "fn": "parse_type",
+            "field": "1/2",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 1,
+                "increment": 2
+            }
+        },
+        {
+            "id": "parse-type-increment-list",
+            "fn": "parse_type",
+            "field": "1,3/4",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 2,
+                "increment": 4
+            }
+        },
+        {
+            "id": "parse-type-increment-range",
+            "fn": "parse_type",
+            "field": "1-3/5",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 3,
+                "increment": 5
+            }
+        },
+        {
+            "id": "parse-type-invalid-mixed",
+            "fn": "parse_type",
+            "field": "1,2-3",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1,2-3"
+            }
+        },
+        {
+            "id": "parse-type-invalid-double-slash",
+            "fn": "parse_type",
+            "field": "1/2/3",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1/2/3"
+            }
+        },
+        {
+            "id": "parse-type-invalid-empty-step",
+            "fn": "parse_type",
+            "field": "*/",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: */"
+            }
+        },
+        {
+            "id": "parse-type-invalid-empty-base",
+            "fn": "parse_type",
+            "field": "/2",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: /2"
+            }
+        },
+        {
+            "id": "parse-type-invalid-alpha",
+            "fn": "parse_type",
+            "field": "A",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: A"
+            }
+        },
+        {
+            "id": "parse-type-invalid-empty",
+            "fn": "parse_type",
+            "field": "",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: "
+            }
+        }
+    ]
+}

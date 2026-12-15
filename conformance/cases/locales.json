@@ -1,0 +1,1712 @@
+{
+    "cases": [
+        {
+            "id": "locale-ar-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ar",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ar-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-ar-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ar"
+        },
+        {
+            "id": "locale-cs-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "cs",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-cs-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-cs-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-da-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "da",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-da-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "da"
+        },
+        {
+            "id": "locale-da-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "da"
+        },
+        {
+            "id": "locale-de-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "de",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-de-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "de"
+        },
+        {
+            "id": "locale-de-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "de"
+        },
+        {
+            "id": "locale-en-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "en",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-en-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "en"
+        },
+        {
+            "id": "locale-en-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "en"
+        },
+        {
+            "id": "locale-es-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "es",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-es-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "es"
+        },
+        {
+            "id": "locale-es-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "es"
+        },
+        {
+            "id": "locale-fr-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "fr",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-fr-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-hi-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "hi",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-hi-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-hi-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-lv-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "lv",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-lv-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-lv-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "lv"
+        },
+        {
+            "id": "locale-nl-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "nl",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-nl-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-nl-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "nl"
+        },
+        {
+            "id": "locale-pl-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pl",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-pl-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pl-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-pt-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pt",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-pt-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-pt-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "pt"
+        },
+        {
+            "id": "locale-ro-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ro",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ro-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ru-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ru",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ru-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-sk-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "sk",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-sk-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-sk-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "sk"
+        },
+        {
+            "id": "locale-tr-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "tr",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-tr-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-ua-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ua",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ua-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-vi-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "vi",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-vi-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-vi-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "vi"
+        },
+        {
+            "id": "locale-zh-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-zh-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "zh"
+        },
+        {
+            "id": "locale-zh_tw-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh-TW",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-zh_tw-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-zh_tw-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "locale-ru-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-plural-21",
+            "fn": "translate",
+            "expression": "*/21 * * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ru-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ru",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ru-every-min-2-hours",
+            "fn": "translate",
+            "expression": "* */2 * * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ua-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-plural-21",
+            "fn": "translate",
+            "expression": "*/21 * * * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ua-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ua",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-tr-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-tr-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "tr"
+        },
+        {
+            "id": "locale-cs-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "cs",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-pl-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "pl",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-fr-6am-12h",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "locale": "fr"
+        },
+        {
+            "id": "locale-fr-600-24h",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "locale": "fr",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-de-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "de",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-ro-15th-month",
+            "fn": "translate",
+            "expression": "0 0 15 * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-ro-21st-month",
+            "fn": "translate",
+            "expression": "0 0 21 * *",
+            "locale": "ro"
+        },
+        {
+            "id": "locale-zh-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "zh",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-zh_tw-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "zh-TW",
+            "time_format_24h": true
+        },
+        {
+            "id": "locale-hi-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "hi"
+        },
+        {
+            "id": "locale-ar-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ar"
+        }
+    ]
+}

@@ -1,0 +1,2855 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "lorisleiva/cron-translator": "v0.5.2"
+        }
+    },
+    "group": "locales",
+    "cases": [
+        {
+            "id": "locale-ar-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل دقيقة"
+            }
+        },
+        {
+            "id": "locale-ar-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "مرة في كل ساعة"
+            }
+        },
+        {
+            "id": "locale-ar-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل يوم في 10:30pm"
+            }
+        },
+        {
+            "id": "locale-ar-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ar",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "كل يوم في 22:30"
+            }
+        },
+        {
+            "id": "locale-ar-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل عام في يناير ال الأول في 12:00am"
+            }
+        },
+        {
+            "id": "locale-ar-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "الأول من كل شهر في 12:00am"
+            }
+        },
+        {
+            "id": "locale-ar-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل الإثنين في 9:00am"
+            }
+        },
+        {
+            "id": "locale-ar-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "في الأحدs في يناير ال الأول في 12:00am"
+            }
+        },
+        {
+            "id": "locale-ar-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل الإثنين, الأربعاء و الجمعة في 9:00am"
+            }
+        },
+        {
+            "id": "locale-ar-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "3 أوقات كل 5 دقائق"
+            }
+        },
+        {
+            "id": "locale-ar-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل 2 دقائق"
+            }
+        },
+        {
+            "id": "locale-ar-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "كل 5 دقائق"
+            }
+        },
+        {
+            "id": "locale-ar-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ar",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-cs-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Každou minutu"
+            }
+        },
+        {
+            "id": "locale-cs-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Jednou za hodinu"
+            }
+        },
+        {
+            "id": "locale-cs-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Každý den v 10:30pm"
+            }
+        },
+        {
+            "id": "locale-cs-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "cs",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Každý den v 22:30"
+            }
+        },
+        {
+            "id": "locale-cs-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Každý rok dne 1. v lednu v 12:00am"
+            }
+        },
+        {
+            "id": "locale-cs-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Dne 1. každého měsíce v 12:00am"
+            }
+        },
+        {
+            "id": "locale-cs-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Každé pondělí v 9:00am"
+            }
+        },
+        {
+            "id": "locale-cs-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "V neděli dne 1. v lednu v 12:00am"
+            }
+        },
+        {
+            "id": "locale-cs-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Každé pondělí, každou středu a každý pátek v 9:00am"
+            }
+        },
+        {
+            "id": "locale-cs-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "3krát co 5 minut"
+            }
+        },
+        {
+            "id": "locale-cs-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Co 2 minuty"
+            }
+        },
+        {
+            "id": "locale-cs-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Co 5 minut"
+            }
+        },
+        {
+            "id": "locale-cs-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "cs",
+            "out": {
+                "ok": true,
+                "translation": "Spustit jednou při startu"
+            }
+        },
+        {
+            "id": "locale-da-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hvert minut"
+            }
+        },
+        {
+            "id": "locale-da-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "En gang i timen"
+            }
+        },
+        {
+            "id": "locale-da-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Alle dage kl. 10:30pm"
+            }
+        },
+        {
+            "id": "locale-da-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "da",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Alle dage kl. 22:30"
+            }
+        },
+        {
+            "id": "locale-da-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hvert år den 1. januar kl. 12:00am"
+            }
+        },
+        {
+            "id": "locale-da-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Den 1. hver måned kl. 12:00am"
+            }
+        },
+        {
+            "id": "locale-da-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hver mandag kl. 9:00am"
+            }
+        },
+        {
+            "id": "locale-da-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "På søndage den 1. januar kl. 12:00am"
+            }
+        },
+        {
+            "id": "locale-da-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hver mandag, onsdag og fredag kl. 9:00am"
+            }
+        },
+        {
+            "id": "locale-da-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "3 gange hver 5. minut"
+            }
+        },
+        {
+            "id": "locale-da-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hver 2. minut"
+            }
+        },
+        {
+            "id": "locale-da-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Hver 5. minut"
+            }
+        },
+        {
+            "id": "locale-da-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "da",
+            "out": {
+                "ok": true,
+                "translation": "Kør ved opstart"
+            }
+        },
+        {
+            "id": "locale-de-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jede Minute"
+            }
+        },
+        {
+            "id": "locale-de-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Einmal pro Stunde"
+            }
+        },
+        {
+            "id": "locale-de-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jeden Tag um 10:30pm Uhr"
+            }
+        },
+        {
+            "id": "locale-de-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "de",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Jeden Tag um 22:30 Uhr"
+            }
+        },
+        {
+            "id": "locale-de-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jedes Jahr am 1. Januar um 12:00am Uhr"
+            }
+        },
+        {
+            "id": "locale-de-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jeden 1. eines jeden Monats um 12:00am Uhr"
+            }
+        },
+        {
+            "id": "locale-de-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jeden Montag um 9:00am Uhr"
+            }
+        },
+        {
+            "id": "locale-de-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "An jedem Sonntag am 1. Januar um 12:00am Uhr"
+            }
+        },
+        {
+            "id": "locale-de-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Jeden Montag, Mittwoch und Freitag um 9:00am Uhr"
+            }
+        },
+        {
+            "id": "locale-de-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "3 mal alle 5 Minuten"
+            }
+        },
+        {
+            "id": "locale-de-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Alle 2 Minuten"
+            }
+        },
+        {
+            "id": "locale-de-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "de",
+            "out": {
+                "ok": true,
+                "translation": "Alle 5 Minuten"
+            }
+        },
+        {
+            "id": "locale-de-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "de",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-en-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every minute"
+            }
+        },
+        {
+            "id": "locale-en-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "locale-en-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 10:30pm"
+            }
+        },
+        {
+            "id": "locale-en-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "en",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 22:30"
+            }
+        },
+        {
+            "id": "locale-en-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every year on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "locale-en-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "The 1st of every month at 12:00am"
+            }
+        },
+        {
+            "id": "locale-en-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 9:00am"
+            }
+        },
+        {
+            "id": "locale-en-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "On Sundays on January the 1st at 12:00am"
+            }
+        },
+        {
+            "id": "locale-en-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday, Wednesday and Friday at 9:00am"
+            }
+        },
+        {
+            "id": "locale-en-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "3 times every 5 minutes"
+            }
+        },
+        {
+            "id": "locale-en-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every 2 minutes"
+            }
+        },
+        {
+            "id": "locale-en-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Every 5 minutes"
+            }
+        },
+        {
+            "id": "locale-en-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "translation": "Run once at startup"
+            }
+        },
+        {
+            "id": "locale-es-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada minuto"
+            }
+        },
+        {
+            "id": "locale-es-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Una vez cada hora"
+            }
+        },
+        {
+            "id": "locale-es-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Diario a las 10:30pm"
+            }
+        },
+        {
+            "id": "locale-es-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "es",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Diario a las 22:30"
+            }
+        },
+        {
+            "id": "locale-es-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada año en enero el 1º a las 12:00am"
+            }
+        },
+        {
+            "id": "locale-es-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "El 1º de cada mes a las 12:00am"
+            }
+        },
+        {
+            "id": "locale-es-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada lunes a las 9:00am"
+            }
+        },
+        {
+            "id": "locale-es-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Los domingos en enero el 1º a las 12:00am"
+            }
+        },
+        {
+            "id": "locale-es-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada lunes, miércoles y viernes a las 9:00am"
+            }
+        },
+        {
+            "id": "locale-es-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "3 veces cada 5 minutos"
+            }
+        },
+        {
+            "id": "locale-es-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada 2 minutos"
+            }
+        },
+        {
+            "id": "locale-es-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "es",
+            "out": {
+                "ok": true,
+                "translation": "Cada 5 minutos"
+            }
+        },
+        {
+            "id": "locale-es-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "es",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-fr-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque minute"
+            }
+        },
+        {
+            "id": "locale-fr-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Une fois par heure"
+            }
+        },
+        {
+            "id": "locale-fr-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque jour à 10:30pm"
+            }
+        },
+        {
+            "id": "locale-fr-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "fr",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Chaque jour à 22:30"
+            }
+        },
+        {
+            "id": "locale-fr-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque année le 1er janvier à 12:00am"
+            }
+        },
+        {
+            "id": "locale-fr-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Le 1er de chaque mois à 12:00am"
+            }
+        },
+        {
+            "id": "locale-fr-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque lundi à 9:00am"
+            }
+        },
+        {
+            "id": "locale-fr-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Les dimanches le 1er janvier à 12:00am"
+            }
+        },
+        {
+            "id": "locale-fr-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque lundi, mercredi et vendredi à 9:00am"
+            }
+        },
+        {
+            "id": "locale-fr-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "3 fois toutes les 5 minutes"
+            }
+        },
+        {
+            "id": "locale-fr-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Toutes les 2 minutes"
+            }
+        },
+        {
+            "id": "locale-fr-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Toutes les 5 minutes"
+            }
+        },
+        {
+            "id": "locale-fr-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "fr",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-hi-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक क्षण"
+            }
+        },
+        {
+            "id": "locale-hi-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "घंटे में एक बार"
+            }
+        },
+        {
+            "id": "locale-hi-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक दिन 10:30pm पर"
+            }
+        },
+        {
+            "id": "locale-hi-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "hi",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक दिन 22:30 पर"
+            }
+        },
+        {
+            "id": "locale-hi-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक वर्ष पहली जनवरी को 12:00am पर"
+            }
+        },
+        {
+            "id": "locale-hi-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक महीने की पहली 12:00am पर"
+            }
+        },
+        {
+            "id": "locale-hi-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक सोमवार 9:00am पर"
+            }
+        },
+        {
+            "id": "locale-hi-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "रविवार को पहली जनवरी को 12:00am पर"
+            }
+        },
+        {
+            "id": "locale-hi-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक सोमवार, बुधवार और शुक्रवार 9:00am पर"
+            }
+        },
+        {
+            "id": "locale-hi-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "3 बार प्रत्येक 5 क्षण"
+            }
+        },
+        {
+            "id": "locale-hi-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक 2 क्षण"
+            }
+        },
+        {
+            "id": "locale-hi-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "प्रत्येक 5 क्षण"
+            }
+        },
+        {
+            "id": "locale-hi-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "hi",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-lv-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katru minūti"
+            }
+        },
+        {
+            "id": "locale-lv-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Vienreiz stundā"
+            }
+        },
+        {
+            "id": "locale-lv-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katru dienu plkst. 10:30pm"
+            }
+        },
+        {
+            "id": "locale-lv-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "lv",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Katru dienu plkst. 22:30"
+            }
+        },
+        {
+            "id": "locale-lv-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katru gadu 1. janvārī plkst. 12:00am"
+            }
+        },
+        {
+            "id": "locale-lv-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katra mēneša 1. datumā plkst. 12:00am"
+            }
+        },
+        {
+            "id": "locale-lv-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katru pirmdienu plkst. 9:00am"
+            }
+        },
+        {
+            "id": "locale-lv-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Svētdienās 1. janvārī plkst. 12:00am"
+            }
+        },
+        {
+            "id": "locale-lv-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Katru pirmdien, trešdien un piektdienu plkst. 9:00am"
+            }
+        },
+        {
+            "id": "locale-lv-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "3 reizes ik pēc 5 minūtēm"
+            }
+        },
+        {
+            "id": "locale-lv-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Ik pēc 2 minūtēm"
+            }
+        },
+        {
+            "id": "locale-lv-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "lv",
+            "out": {
+                "ok": true,
+                "translation": "Ik pēc 5 minūtēm"
+            }
+        },
+        {
+            "id": "locale-lv-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "lv",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-nl-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke minuut"
+            }
+        },
+        {
+            "id": "locale-nl-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Eens per uur"
+            }
+        },
+        {
+            "id": "locale-nl-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke dag om 10:30pm"
+            }
+        },
+        {
+            "id": "locale-nl-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "nl",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Elke dag om 22:30"
+            }
+        },
+        {
+            "id": "locale-nl-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elk jaar in januari de 1e om 12:00am"
+            }
+        },
+        {
+            "id": "locale-nl-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "De 1e van elke maand om 12:00am"
+            }
+        },
+        {
+            "id": "locale-nl-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke Maandag om 9:00am"
+            }
+        },
+        {
+            "id": "locale-nl-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Op Zondags in januari de 1e om 12:00am"
+            }
+        },
+        {
+            "id": "locale-nl-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke Maandag, Woensdag en Vrijdag om 9:00am"
+            }
+        },
+        {
+            "id": "locale-nl-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "3 keer elke 5 minuten"
+            }
+        },
+        {
+            "id": "locale-nl-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke 2 minuten"
+            }
+        },
+        {
+            "id": "locale-nl-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "nl",
+            "out": {
+                "ok": true,
+                "translation": "Elke 5 minuten"
+            }
+        },
+        {
+            "id": "locale-nl-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "nl",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-pl-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Co minutę"
+            }
+        },
+        {
+            "id": "locale-pl-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Raz na godzinę"
+            }
+        },
+        {
+            "id": "locale-pl-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Każdego dnia o 10:30pm"
+            }
+        },
+        {
+            "id": "locale-pl-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pl",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Każdego dnia o 22:30"
+            }
+        },
+        {
+            "id": "locale-pl-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Co roku w styczniu dnia 1. o 12:00am"
+            }
+        },
+        {
+            "id": "locale-pl-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "W 1. dniu każdego miesiąca o 12:00am"
+            }
+        },
+        {
+            "id": "locale-pl-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "W poniedziałek o 9:00am"
+            }
+        },
+        {
+            "id": "locale-pl-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "W niedzielę w styczniu dnia 1. o 12:00am"
+            }
+        },
+        {
+            "id": "locale-pl-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "pl",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 0 9 * * 1,3,5"
+            }
+        },
+        {
+            "id": "locale-pl-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "3 razy co 5 minut"
+            }
+        },
+        {
+            "id": "locale-pl-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Co 2 minuty"
+            }
+        },
+        {
+            "id": "locale-pl-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Co 5 minut"
+            }
+        },
+        {
+            "id": "locale-pl-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "translation": "Raz przy starcie"
+            }
+        },
+        {
+            "id": "locale-pt-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Todos os minutos"
+            }
+        },
+        {
+            "id": "locale-pt-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Uma vez por hora"
+            }
+        },
+        {
+            "id": "locale-pt-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Todos os dias às 10:30pm"
+            }
+        },
+        {
+            "id": "locale-pt-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "pt",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Todos os dias às 22:30"
+            }
+        },
+        {
+            "id": "locale-pt-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Todos os anos no 1º de Janeiro às 12:00am"
+            }
+        },
+        {
+            "id": "locale-pt-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "No 1º dia de cada mês às 12:00am"
+            }
+        },
+        {
+            "id": "locale-pt-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Cada Segunda-feira às 9:00am"
+            }
+        },
+        {
+            "id": "locale-pt-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Nas/nos Domingos no 1º de Janeiro às 12:00am"
+            }
+        },
+        {
+            "id": "locale-pt-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Cada Segunda-feira, Quarta-feira e Sexta-feira às 9:00am"
+            }
+        },
+        {
+            "id": "locale-pt-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "3 vezes cada 5 minutos"
+            }
+        },
+        {
+            "id": "locale-pt-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Cada 2 minutos"
+            }
+        },
+        {
+            "id": "locale-pt-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "pt",
+            "out": {
+                "ok": true,
+                "translation": "Cada 5 minutos"
+            }
+        },
+        {
+            "id": "locale-pt-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "pt",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-ro-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare minut"
+            }
+        },
+        {
+            "id": "locale-ro-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "O singură dată pe oră"
+            }
+        },
+        {
+            "id": "locale-ro-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare zi la 10:30pm"
+            }
+        },
+        {
+            "id": "locale-ro-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ro",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "În fiecare zi la 22:30"
+            }
+        },
+        {
+            "id": "locale-ro-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare an în luna Ianuarie pe data de 1 la 12:00am"
+            }
+        },
+        {
+            "id": "locale-ro-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "Pe data de 1 a fiecărei luni la 12:00am"
+            }
+        },
+        {
+            "id": "locale-ro-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare Luni la 9:00am"
+            }
+        },
+        {
+            "id": "locale-ro-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În zilele de Duminică în luna Ianuarie pe data de 1 la 12:00am"
+            }
+        },
+        {
+            "id": "locale-ro-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare Luni, Miercuri și Vineri la 9:00am"
+            }
+        },
+        {
+            "id": "locale-ro-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "De 3 ori fiecare 5 minute"
+            }
+        },
+        {
+            "id": "locale-ro-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare 2 minute"
+            }
+        },
+        {
+            "id": "locale-ro-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "În fiecare 5 minute"
+            }
+        },
+        {
+            "id": "locale-ro-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ro",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-ru-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждую минуту"
+            }
+        },
+        {
+            "id": "locale-ru-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Раз в час"
+            }
+        },
+        {
+            "id": "locale-ru-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждый день в 10:30 вечера"
+            }
+        },
+        {
+            "id": "locale-ru-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ru",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Каждый день в 22:30"
+            }
+        },
+        {
+            "id": "locale-ru-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждый год в январе 1-го числа в 12:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "1-ое число каждого месяца в 12:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждую неделю в понедельник в 9:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "По воскресеньям в январе 1-го числа в 12:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждую неделю в понедельник, в среду и в пятницу в 9:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "3 раза каждые 5 минут"
+            }
+        },
+        {
+            "id": "locale-ru-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждые 2 минуты"
+            }
+        },
+        {
+            "id": "locale-ru-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждые 5 минут"
+            }
+        },
+        {
+            "id": "locale-ru-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Один раз при старте"
+            }
+        },
+        {
+            "id": "locale-sk-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každú minútu"
+            }
+        },
+        {
+            "id": "locale-sk-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Raz za hodinu"
+            }
+        },
+        {
+            "id": "locale-sk-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každý deň o 10:30pm"
+            }
+        },
+        {
+            "id": "locale-sk-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "sk",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Každý deň o 22:30"
+            }
+        },
+        {
+            "id": "locale-sk-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každý rok na 1. deň v mesiaci január o 12:00am"
+            }
+        },
+        {
+            "id": "locale-sk-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každý 1. deň v mesiaci o 12:00am"
+            }
+        },
+        {
+            "id": "locale-sk-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každá/ý pondelok o 9:00am"
+            }
+        },
+        {
+            "id": "locale-sk-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "V nedeľa na 1. deň v mesiaci január o 12:00am"
+            }
+        },
+        {
+            "id": "locale-sk-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každá/ý pondelok, streda a piatok o 9:00am"
+            }
+        },
+        {
+            "id": "locale-sk-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "3-krát každých 5 minút"
+            }
+        },
+        {
+            "id": "locale-sk-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každých 2 minút"
+            }
+        },
+        {
+            "id": "locale-sk-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "sk",
+            "out": {
+                "ok": true,
+                "translation": "Každých 5 minút"
+            }
+        },
+        {
+            "id": "locale-sk-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "sk",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-tr-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her dakika"
+            }
+        },
+        {
+            "id": "locale-tr-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Saatte bir"
+            }
+        },
+        {
+            "id": "locale-tr-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her gün saat 10:30 akşam"
+            }
+        },
+        {
+            "id": "locale-tr-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "tr",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Her gün saat 22:30"
+            }
+        },
+        {
+            "id": "locale-tr-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her yıl Ocak ayında 1'inci günü saat 12:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her ayın 1'inci günü saat 12:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her Pazartesi saat 9:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Pazar günü Ocak ayında 1'inci günü saat 12:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her Pazartesi, Çarşamba ve Cuma saat 9:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "3 kez her 5 dakikada bir"
+            }
+        },
+        {
+            "id": "locale-tr-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her 2 dakikada bir"
+            }
+        },
+        {
+            "id": "locale-tr-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her 5 dakikada bir"
+            }
+        },
+        {
+            "id": "locale-tr-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Başlangıçta bir kez"
+            }
+        },
+        {
+            "id": "locale-ua-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щохвилини"
+            }
+        },
+        {
+            "id": "locale-ua-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Раз на годину"
+            }
+        },
+        {
+            "id": "locale-ua-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щодня о 10:30 вечора"
+            }
+        },
+        {
+            "id": "locale-ua-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "ua",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Щодня о 22:30"
+            }
+        },
+        {
+            "id": "locale-ua-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щороку в січні 1 числа о 12:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щомісяця 1-е числа о 12:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щотижня у понеділок о 9:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "В неділю в січні 1 числа о 12:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щотижня у понеділок, у середу і у п'ятницю о 9:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "3 рази що 5 хвилин"
+            }
+        },
+        {
+            "id": "locale-ua-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Що 2 хвилини"
+            }
+        },
+        {
+            "id": "locale-ua-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Що 5 хвилин"
+            }
+        },
+        {
+            "id": "locale-ua-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Один раз при запуску"
+            }
+        },
+        {
+            "id": "locale-vi-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi phút"
+            }
+        },
+        {
+            "id": "locale-vi-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi giờ một lần"
+            }
+        },
+        {
+            "id": "locale-vi-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Hằng ngày vào lúc 10:30pm"
+            }
+        },
+        {
+            "id": "locale-vi-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "vi",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Hằng ngày vào lúc 22:30"
+            }
+        },
+        {
+            "id": "locale-vi-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Hằng năm vào Tháng Một ngày 1 vào lúc 12:00am"
+            }
+        },
+        {
+            "id": "locale-vi-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Ngày 1 hàng tháng vào lúc 12:00am"
+            }
+        },
+        {
+            "id": "locale-vi-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi Thứ Hai vào lúc 9:00am"
+            }
+        },
+        {
+            "id": "locale-vi-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Vào Chủ Nhật vào Tháng Một ngày 1 vào lúc 12:00am"
+            }
+        },
+        {
+            "id": "locale-vi-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi Thứ Hai, Thứ Tư và Thứ Sáu vào lúc 9:00am"
+            }
+        },
+        {
+            "id": "locale-vi-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "3 lần mỗi 5 phút"
+            }
+        },
+        {
+            "id": "locale-vi-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi 2 phút"
+            }
+        },
+        {
+            "id": "locale-vi-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "vi",
+            "out": {
+                "ok": true,
+                "translation": "Mỗi 5 phút"
+            }
+        },
+        {
+            "id": "locale-vi-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "vi",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-zh-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每分钟"
+            }
+        },
+        {
+            "id": "locale-zh-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每整点"
+            }
+        },
+        {
+            "id": "locale-zh-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每天 在10:30pm"
+            }
+        },
+        {
+            "id": "locale-zh-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "每天 在22:30"
+            }
+        },
+        {
+            "id": "locale-zh-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每年 在一月1号 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每月1号 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每周周一 在9:00am"
+            }
+        },
+        {
+            "id": "locale-zh-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "在周日 在一月1号 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每周周一, 周三 和 周五 在9:00am"
+            }
+        },
+        {
+            "id": "locale-zh-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每5分钟3次"
+            }
+        },
+        {
+            "id": "locale-zh-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每2分钟"
+            }
+        },
+        {
+            "id": "locale-zh-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "zh",
+            "out": {
+                "ok": true,
+                "translation": "每5分钟"
+            }
+        },
+        {
+            "id": "locale-zh-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "zh",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-zh_tw-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每分鐘"
+            }
+        },
+        {
+            "id": "locale-zh_tw-once-hour",
+            "fn": "translate",
+            "expression": "0 * * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每整點"
+            }
+        },
+        {
+            "id": "locale-zh_tw-daily-1030pm-12h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每天 在10:30pm"
+            }
+        },
+        {
+            "id": "locale-zh_tw-daily-2230-24h",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "locale": "zh-TW",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "每天 在22:30"
+            }
+        },
+        {
+            "id": "locale-zh_tw-yearly-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每年 在一月1日 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh_tw-monthly-1st",
+            "fn": "translate",
+            "expression": "0 0 1 * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每月1日 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh_tw-weekly-mon",
+            "fn": "translate",
+            "expression": "0 9 * * 1",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每週週一 在9:00am"
+            }
+        },
+        {
+            "id": "locale-zh_tw-sundays-jan-1",
+            "fn": "translate",
+            "expression": "0 0 1 1 0",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "在週日 在一月1日 在12:00am"
+            }
+        },
+        {
+            "id": "locale-zh_tw-discrete-mon-wed-fri",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每週週一, 週三 和 週五 在9:00am"
+            }
+        },
+        {
+            "id": "locale-zh_tw-increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每5分鐘3次"
+            }
+        },
+        {
+            "id": "locale-zh_tw-increment-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每2分鐘"
+            }
+        },
+        {
+            "id": "locale-zh_tw-increment-5-min",
+            "fn": "translate",
+            "expression": "*/5 * * * *",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "translation": "每5分鐘"
+            }
+        },
+        {
+            "id": "locale-zh_tw-reboot",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "zh-TW",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "locale-ru-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждый день в 8:00 утра"
+            }
+        },
+        {
+            "id": "locale-ru-plural-21",
+            "fn": "translate",
+            "expression": "*/21 * * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждые 21 минута"
+            }
+        },
+        {
+            "id": "locale-ru-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ru",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "По понедельникам в апреле 22-го числа в 15:10"
+            }
+        },
+        {
+            "id": "locale-ru-every-min-2-hours",
+            "fn": "translate",
+            "expression": "* */2 * * *",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "translation": "Каждую минуту каждые 2 часа"
+            }
+        },
+        {
+            "id": "locale-ua-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Щодня о 8:00 ранку"
+            }
+        },
+        {
+            "id": "locale-ua-plural-21",
+            "fn": "translate",
+            "expression": "*/21 * * * *",
+            "locale": "ua",
+            "out": {
+                "ok": true,
+                "translation": "Що 21 хвилина"
+            }
+        },
+        {
+            "id": "locale-ua-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ua",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "В понеділок в квітні 22 числа о 15:10"
+            }
+        },
+        {
+            "id": "locale-tr-am-suffix",
+            "fn": "translate",
+            "expression": "0 8 * * *",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Her gün saat 8:00 sabah"
+            }
+        },
+        {
+            "id": "locale-tr-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "tr",
+            "out": {
+                "ok": true,
+                "translation": "Pazartesi günü Nisan ayında 22'nci günü saat 3:10 akşam"
+            }
+        },
+        {
+            "id": "locale-cs-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "cs",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "V pondělí dne 22. v dubnu v 15:10"
+            }
+        },
+        {
+            "id": "locale-pl-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "pl",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "W poniedziałek w kwietniu dnia 22. o 15:10"
+            }
+        },
+        {
+            "id": "locale-fr-6am-12h",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "translation": "Chaque minute à 6am"
+            }
+        },
+        {
+            "id": "locale-fr-600-24h",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "locale": "fr",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Chaque minute à 6:00"
+            }
+        },
+        {
+            "id": "locale-de-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "de",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "An jedem Montag am 22. April um 15:10 Uhr"
+            }
+        },
+        {
+            "id": "locale-ro-15th-month",
+            "fn": "translate",
+            "expression": "0 0 15 * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "Pe data de 15th a fiecărei luni la 12:00am"
+            }
+        },
+        {
+            "id": "locale-ro-21st-month",
+            "fn": "translate",
+            "expression": "0 0 21 * *",
+            "locale": "ro",
+            "out": {
+                "ok": true,
+                "translation": "Pe data de 21 a fiecărei luni la 12:00am"
+            }
+        },
+        {
+            "id": "locale-zh-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "zh",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "在周一 在四月22号 在15:10"
+            }
+        },
+        {
+            "id": "locale-zh_tw-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "zh-TW",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "在週一 在四月22日 在15:10"
+            }
+        },
+        {
+            "id": "locale-hi-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "hi",
+            "out": {
+                "ok": true,
+                "translation": "सोमवार को पहली अप्रैल को 3:10pm पर"
+            }
+        },
+        {
+            "id": "locale-ar-april-22nd",
+            "fn": "translate",
+            "expression": "10 15 22 4 1",
+            "locale": "ar",
+            "out": {
+                "ok": true,
+                "translation": "في الإثنينs في ابريل ال الثاني و العشرون في 3:10pm"
+            }
+        }
+    ]
+}

@@ -1,0 +1,260 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "lorisleiva/cron-translator": "v0.5.2"
+        }
+    },
+    "group": "errors",
+    "cases": [
+        {
+            "id": "error-not-a-cron",
+            "fn": "translate",
+            "expression": "I_AM_NOT_A_CRON_EXPRESSION",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: I_AM_NOT_A_CRON_EXPRESSION"
+            }
+        },
+        {
+            "id": "error-empty",
+            "fn": "translate",
+            "expression": "",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: "
+            }
+        },
+        {
+            "id": "error-too-few-fields",
+            "fn": "translate",
+            "expression": "* * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * *"
+            }
+        },
+        {
+            "id": "error-leading-space",
+            "fn": "translate",
+            "expression": "  * * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression:   * * * * *"
+            }
+        },
+        {
+            "id": "error-alpha-minute",
+            "fn": "translate",
+            "expression": "A * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: A * * * *"
+            }
+        },
+        {
+            "id": "error-mixed-list-range",
+            "fn": "translate",
+            "expression": "1,2-3 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1,2-3 * * * *"
+            }
+        },
+        {
+            "id": "error-double-slash",
+            "fn": "translate",
+            "expression": "1/2/3 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1/2/3 * * * *"
+            }
+        },
+        {
+            "id": "error-empty-step",
+            "fn": "translate",
+            "expression": "*/ * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: */ * * * *"
+            }
+        },
+        {
+            "id": "error-empty-base",
+            "fn": "translate",
+            "expression": "/2 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: /2 * * * *"
+            }
+        },
+        {
+            "id": "error-trailing-comma",
+            "fn": "translate",
+            "expression": "1, * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1, * * * *"
+            }
+        },
+        {
+            "id": "error-month-zero",
+            "fn": "translate",
+            "expression": "* * * 0 *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * 0 *"
+            }
+        },
+        {
+            "id": "error-month-thirteen",
+            "fn": "translate",
+            "expression": "* * * 13 *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * 13 *"
+            }
+        },
+        {
+            "id": "error-weekday-eight",
+            "fn": "translate",
+            "expression": "* * * * 8",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * * 8"
+            }
+        },
+        {
+            "id": "error-macro-uppercase",
+            "fn": "translate",
+            "expression": "@DAILY",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @DAILY"
+            }
+        },
+        {
+            "id": "error-macro-unknown",
+            "fn": "translate",
+            "expression": "@unknown",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @unknown"
+            }
+        },
+        {
+            "id": "error-unknown-locale",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "xx",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * * *"
+            }
+        },
+        {
+            "id": "error-traversal-locale",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "../en",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * * *"
+            }
+        },
+        {
+            "id": "loader-valid-en",
+            "fn": "load_locale",
+            "locale": "en",
+            "out": {
+                "ok": true,
+                "locale": "en",
+                "has_extended_reboot": true,
+                "has_connector_and": true
+            }
+        },
+        {
+            "id": "loader-valid-zh-tw",
+            "fn": "load_locale",
+            "locale": "zh-TW",
+            "out": {
+                "ok": true,
+                "locale": "zh-TW",
+                "has_extended_reboot": false,
+                "has_connector_and": true
+            }
+        },
+        {
+            "id": "loader-valid-ru",
+            "fn": "load_locale",
+            "locale": "ru",
+            "out": {
+                "ok": true,
+                "locale": "ru",
+                "has_extended_reboot": true,
+                "has_connector_and": true
+            }
+        },
+        {
+            "id": "loader-valid-pl",
+            "fn": "load_locale",
+            "locale": "pl",
+            "out": {
+                "ok": true,
+                "locale": "pl",
+                "has_extended_reboot": true,
+                "has_connector_and": false
+            }
+        },
+        {
+            "id": "loader-valid-fr",
+            "fn": "load_locale",
+            "locale": "fr",
+            "out": {
+                "ok": true,
+                "locale": "fr",
+                "has_extended_reboot": false,
+                "has_connector_and": true
+            }
+        },
+        {
+            "id": "loader-missing-xx",
+            "fn": "load_locale",
+            "locale": "xx",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\TranslationFileMissingException",
+                "error_message": "Failed to load the translation file [days] from the locale [xx]."
+            }
+        },
+        {
+            "id": "loader-missing-traversal",
+            "fn": "load_locale",
+            "locale": "../en",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\TranslationFileMissingException",
+                "error_message": "Failed to load the translation file [days] from the locale [../en]."
+            }
+        }
+    ]
+}

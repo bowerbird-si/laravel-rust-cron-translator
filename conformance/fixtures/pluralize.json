@@ -1,0 +1,193 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "lorisleiva/cron-translator": "v0.5.2"
+        }
+    },
+    "group": "pluralize",
+    "cases": [
+        {
+            "id": "pluralize-ru-upstream-test",
+            "fn": "pluralize",
+            "input": "1 {день|дня|дней} 2 {час|часа|часов} 5 {минута|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "1 день 2 часа 5 минут"
+            }
+        },
+        {
+            "id": "pluralize-en-upstream-test",
+            "fn": "pluralize",
+            "input": "1 {day|days} 2 {hour|hours} 5 {minute|minutes}",
+            "out": {
+                "ok": true,
+                "output": "1 day 2 hours 5 minutes"
+            }
+        },
+        {
+            "id": "pluralize-ru-zero",
+            "fn": "pluralize",
+            "input": "0 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "0 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-one",
+            "fn": "pluralize",
+            "input": "1 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "1 минуту"
+            }
+        },
+        {
+            "id": "pluralize-ru-two",
+            "fn": "pluralize",
+            "input": "2 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "2 минуты"
+            }
+        },
+        {
+            "id": "pluralize-ru-four",
+            "fn": "pluralize",
+            "input": "4 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "4 минуты"
+            }
+        },
+        {
+            "id": "pluralize-ru-five",
+            "fn": "pluralize",
+            "input": "5 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "5 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-eleven",
+            "fn": "pluralize",
+            "input": "11 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "11 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-fourteen",
+            "fn": "pluralize",
+            "input": "14 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "14 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-nineteen",
+            "fn": "pluralize",
+            "input": "19 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "19 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-twenty",
+            "fn": "pluralize",
+            "input": "20 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "20 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "21 минуту"
+            }
+        },
+        {
+            "id": "pluralize-ru-twenty-two",
+            "fn": "pluralize",
+            "input": "22 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "22 минуты"
+            }
+        },
+        {
+            "id": "pluralize-ru-twenty-five",
+            "fn": "pluralize",
+            "input": "25 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "25 минут"
+            }
+        },
+        {
+            "id": "pluralize-ru-101",
+            "fn": "pluralize",
+            "input": "101 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "101 минуту"
+            }
+        },
+        {
+            "id": "pluralize-ru-111",
+            "fn": "pluralize",
+            "input": "111 {минуту|минуты|минут}",
+            "out": {
+                "ok": true,
+                "output": "111 минут"
+            }
+        },
+        {
+            "id": "pluralize-en-zero",
+            "fn": "pluralize",
+            "input": "0 {day|days}",
+            "out": {
+                "ok": true,
+                "output": "0 days"
+            }
+        },
+        {
+            "id": "pluralize-en-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {day|days}",
+            "out": {
+                "ok": true,
+                "output": "21 day"
+            }
+        },
+        {
+            "id": "pluralize-no-placeholders",
+            "fn": "pluralize",
+            "input": "Every minute at 12:00am",
+            "out": {
+                "ok": true,
+                "output": "Every minute at 12:00am"
+            }
+        },
+        {
+            "id": "pluralize-duplicate-forms",
+            "fn": "pluralize",
+            "input": "1 {day|days} and 5 {day|days}",
+            "out": {
+                "ok": true,
+                "output": "1 days and 5 days"
+            }
+        }
+    ]
+}

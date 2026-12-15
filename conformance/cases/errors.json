@@ -1,0 +1,126 @@
+{
+    "cases": [
+        {
+            "id": "error-not-a-cron",
+            "fn": "translate",
+            "expression": "I_AM_NOT_A_CRON_EXPRESSION"
+        },
+        {
+            "id": "error-empty",
+            "fn": "translate",
+            "expression": ""
+        },
+        {
+            "id": "error-too-few-fields",
+            "fn": "translate",
+            "expression": "* * * *"
+        },
+        {
+            "id": "error-leading-space",
+            "fn": "translate",
+            "expression": "  * * * * *"
+        },
+        {
+            "id": "error-alpha-minute",
+            "fn": "translate",
+            "expression": "A * * * *"
+        },
+        {
+            "id": "error-mixed-list-range",
+            "fn": "translate",
+            "expression": "1,2-3 * * * *"
+        },
+        {
+            "id": "error-double-slash",
+            "fn": "translate",
+            "expression": "1/2/3 * * * *"
+        },
+        {
+            "id": "error-empty-step",
+            "fn": "translate",
+            "expression": "*/ * * * *"
+        },
+        {
+            "id": "error-empty-base",
+            "fn": "translate",
+            "expression": "/2 * * * *"
+        },
+        {
+            "id": "error-trailing-comma",
+            "fn": "translate",
+            "expression": "1, * * * *"
+        },
+        {
+            "id": "error-month-zero",
+            "fn": "translate",
+            "expression": "* * * 0 *"
+        },
+        {
+            "id": "error-month-thirteen",
+            "fn": "translate",
+            "expression": "* * * 13 *"
+        },
+        {
+            "id": "error-weekday-eight",
+            "fn": "translate",
+            "expression": "* * * * 8"
+        },
+        {
+            "id": "error-macro-uppercase",
+            "fn": "translate",
+            "expression": "@DAILY"
+        },
+        {
+            "id": "error-macro-unknown",
+            "fn": "translate",
+            "expression": "@unknown"
+        },
+        {
+            "id": "error-unknown-locale",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "xx"
+        },
+        {
+            "id": "error-traversal-locale",
+            "fn": "translate",
+            "expression": "* * * * *",
+            "locale": "../en"
+        },
+        {
+            "id": "loader-valid-en",
+            "fn": "load_locale",
+            "locale": "en"
+        },
+        {
+            "id": "loader-valid-zh-tw",
+            "fn": "load_locale",
+            "locale": "zh-TW"
+        },
+        {
+            "id": "loader-valid-ru",
+            "fn": "load_locale",
+            "locale": "ru"
+        },
+        {
+            "id": "loader-valid-pl",
+            "fn": "load_locale",
+            "locale": "pl"
+        },
+        {
+            "id": "loader-valid-fr",
+            "fn": "load_locale",
+            "locale": "fr"
+        },
+        {
+            "id": "loader-missing-xx",
+            "fn": "load_locale",
+            "locale": "xx"
+        },
+        {
+            "id": "loader-missing-traversal",
+            "fn": "load_locale",
+            "locale": "../en"
+        }
+    ]
+}

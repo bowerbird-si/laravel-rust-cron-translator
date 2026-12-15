@@ -1,0 +1,667 @@
+{
+    "cases": [
+        {
+            "id": "every-once-00-every-minute",
+            "fn": "translate",
+            "expression": "* * * * *"
+        },
+        {
+            "id": "every-once-01-sundays",
+            "fn": "translate",
+            "expression": "* * * * 0"
+        },
+        {
+            "id": "every-once-02-january",
+            "fn": "translate",
+            "expression": "* * * 1 *"
+        },
+        {
+            "id": "every-once-03-sundays-january",
+            "fn": "translate",
+            "expression": "* * * 1 0"
+        },
+        {
+            "id": "every-once-04-first-of-month",
+            "fn": "translate",
+            "expression": "* * 1 * *"
+        },
+        {
+            "id": "every-once-05-sundays-first-of-month",
+            "fn": "translate",
+            "expression": "* * 1 * 0"
+        },
+        {
+            "id": "every-once-06-january-first",
+            "fn": "translate",
+            "expression": "* * 1 1 *"
+        },
+        {
+            "id": "every-once-07-sundays-january-first",
+            "fn": "translate",
+            "expression": "* * 1 1 0"
+        },
+        {
+            "id": "every-once-08-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * * *"
+        },
+        {
+            "id": "every-once-09-sundays-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * * 0"
+        },
+        {
+            "id": "every-once-10-january-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * 1 *"
+        },
+        {
+            "id": "every-once-11-sundays-january-at-12am",
+            "fn": "translate",
+            "expression": "* 0 * 1 0"
+        },
+        {
+            "id": "every-once-12-first-of-month-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 * *"
+        },
+        {
+            "id": "every-once-13-sundays-first-of-month-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 * 0"
+        },
+        {
+            "id": "every-once-14-january-first-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 1 *"
+        },
+        {
+            "id": "every-once-15-sundays-january-first-at-12am",
+            "fn": "translate",
+            "expression": "* 0 1 1 0"
+        },
+        {
+            "id": "every-once-16-once-an-hour",
+            "fn": "translate",
+            "expression": "0 * * * *"
+        },
+        {
+            "id": "every-once-17-once-an-hour-sundays",
+            "fn": "translate",
+            "expression": "0 * * * 0"
+        },
+        {
+            "id": "every-once-18-once-an-hour-january",
+            "fn": "translate",
+            "expression": "0 * * 1 *"
+        },
+        {
+            "id": "every-once-19-once-an-hour-sundays-january",
+            "fn": "translate",
+            "expression": "0 * * 1 0"
+        },
+        {
+            "id": "every-once-20-once-an-hour-first-of-month",
+            "fn": "translate",
+            "expression": "0 * 1 * *"
+        },
+        {
+            "id": "every-once-21-once-an-hour-sundays-first-of-month",
+            "fn": "translate",
+            "expression": "0 * 1 * 0"
+        },
+        {
+            "id": "every-once-22-once-an-hour-january-first",
+            "fn": "translate",
+            "expression": "0 * 1 1 *"
+        },
+        {
+            "id": "every-once-23-once-an-hour-sundays-january-first",
+            "fn": "translate",
+            "expression": "0 * 1 1 0"
+        },
+        {
+            "id": "every-once-24-every-day-12am",
+            "fn": "translate",
+            "expression": "0 0 * * *"
+        },
+        {
+            "id": "every-once-25-every-sunday-12am",
+            "fn": "translate",
+            "expression": "0 0 * * 0"
+        },
+        {
+            "id": "every-once-26-every-day-january-12am",
+            "fn": "translate",
+            "expression": "0 0 * 1 *"
+        },
+        {
+            "id": "every-once-27-every-sunday-january-12am",
+            "fn": "translate",
+            "expression": "0 0 * 1 0"
+        },
+        {
+            "id": "every-once-28-first-of-every-month-12am",
+            "fn": "translate",
+            "expression": "0 0 1 * *"
+        },
+        {
+            "id": "every-once-29-first-of-every-month-sundays-12am",
+            "fn": "translate",
+            "expression": "0 0 1 * 0"
+        },
+        {
+            "id": "every-once-30-every-year-january-first-12am",
+            "fn": "translate",
+            "expression": "0 0 1 1 *"
+        },
+        {
+            "id": "every-once-31-sundays-january-first-12am",
+            "fn": "translate",
+            "expression": "0 0 1 1 0"
+        },
+        {
+            "id": "realistic-noon-jan-1",
+            "fn": "translate",
+            "expression": "0 12 1 1 *"
+        },
+        {
+            "id": "realistic-mondays-3pm",
+            "fn": "translate",
+            "expression": "* 15 * * 1"
+        },
+        {
+            "id": "realistic-jan-3rd",
+            "fn": "translate",
+            "expression": "* * 3 1 *"
+        },
+        {
+            "id": "realistic-mondays-april",
+            "fn": "translate",
+            "expression": "* * * 4 1"
+        },
+        {
+            "id": "realistic-mondays-april-22nd-310pm",
+            "fn": "translate",
+            "expression": "10 15 22 4 1"
+        },
+        {
+            "id": "realistic-daily-1030pm",
+            "fn": "translate",
+            "expression": "30 22 * * *"
+        },
+        {
+            "id": "realistic-daily-9am",
+            "fn": "translate",
+            "expression": "0 9 * * *"
+        },
+        {
+            "id": "realistic-monday-4pm",
+            "fn": "translate",
+            "expression": "0 16 * * 1"
+        },
+        {
+            "id": "realistic-minute-zero-pad",
+            "fn": "translate",
+            "expression": "5 9 * * *"
+        },
+        {
+            "id": "realistic-sunday-as-7",
+            "fn": "translate",
+            "expression": "0 0 * * 7"
+        },
+        {
+            "id": "realistic-complex-readme",
+            "fn": "translate",
+            "expression": "1,2 0 */2 1,2 *"
+        },
+        {
+            "id": "multiple-2-hours-list",
+            "fn": "translate",
+            "expression": "* 8,18 * * *"
+        },
+        {
+            "id": "multiple-3-hours-list",
+            "fn": "translate",
+            "expression": "* 8,18,20 * * *"
+        },
+        {
+            "id": "multiple-20-hours-range",
+            "fn": "translate",
+            "expression": "* 1-20 * * *"
+        },
+        {
+            "id": "multiple-twice-an-hour",
+            "fn": "translate",
+            "expression": "0,30 * * * *"
+        },
+        {
+            "id": "multiple-twice-an-hour-5-hours",
+            "fn": "translate",
+            "expression": "0,30 1-5 * * *"
+        },
+        {
+            "id": "multiple-5-times-a-day",
+            "fn": "translate",
+            "expression": "0 1-5 * * *"
+        },
+        {
+            "id": "multiple-every-minute-5-hours",
+            "fn": "translate",
+            "expression": "* 1-5 * * *"
+        },
+        {
+            "id": "multiple-5-days-a-month",
+            "fn": "translate",
+            "expression": "0 1 1-5 * *"
+        },
+        {
+            "id": "multiple-5-days-2-months",
+            "fn": "translate",
+            "expression": "0 1 1-5 5,6 *"
+        },
+        {
+            "id": "multiple-2-months-on-5th",
+            "fn": "translate",
+            "expression": "0 1 5 5,6 *"
+        },
+        {
+            "id": "multiple-5th-4-days-a-week",
+            "fn": "translate",
+            "expression": "0 1 5 * 1-4"
+        },
+        {
+            "id": "multiple-weekday-range",
+            "fn": "translate",
+            "expression": "0 0 * * 1-5"
+        },
+        {
+            "id": "multiple-range-of-one-hour",
+            "fn": "translate",
+            "expression": "* 8-8 * * *"
+        },
+        {
+            "id": "multiple-range-of-one-month",
+            "fn": "translate",
+            "expression": "* * * 1-1 *"
+        },
+        {
+            "id": "multiple-inverted-range-hour",
+            "fn": "translate",
+            "expression": "* 5-2 * * *"
+        },
+        {
+            "id": "weekday-discrete-two",
+            "fn": "translate",
+            "expression": "0 9 * * 1,4"
+        },
+        {
+            "id": "weekday-discrete-three",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3,5"
+        },
+        {
+            "id": "weekday-discrete-sat-sun-zero",
+            "fn": "translate",
+            "expression": "0 10 * * 6,0"
+        },
+        {
+            "id": "weekday-discrete-sun-sat",
+            "fn": "translate",
+            "expression": "0 10 * * 0,6"
+        },
+        {
+            "id": "weekday-discrete-mon-sun-seven",
+            "fn": "translate",
+            "expression": "0 9 * * 1,7"
+        },
+        {
+            "id": "weekday-discrete-dropped-day",
+            "fn": "translate",
+            "expression": "* * * * 1,3,5"
+        },
+        {
+            "id": "weekday-discrete-with-once-dom",
+            "fn": "translate",
+            "expression": "0 9 1 * 1,4"
+        },
+        {
+            "id": "weekday-discrete-ignores-out-of-range",
+            "fn": "translate",
+            "expression": "0 0 * * 1,8"
+        },
+        {
+            "id": "weekday-discrete-all-out-of-range",
+            "fn": "translate",
+            "expression": "0 0 * * 8,9"
+        },
+        {
+            "id": "increment-every-2-min",
+            "fn": "translate",
+            "expression": "*/2 * * * *"
+        },
+        {
+            "id": "increment-offset-min",
+            "fn": "translate",
+            "expression": "1/2 * * * *"
+        },
+        {
+            "id": "increment-list-min",
+            "fn": "translate",
+            "expression": "1,3/4 * * * *"
+        },
+        {
+            "id": "increment-range-min",
+            "fn": "translate",
+            "expression": "1-3/5 * * * *"
+        },
+        {
+            "id": "increment-min-at-2pm",
+            "fn": "translate",
+            "expression": "*/2 14 * * *"
+        },
+        {
+            "id": "increment-once-hour-every-2-days",
+            "fn": "translate",
+            "expression": "0 * */2 * *"
+        },
+        {
+            "id": "increment-every-min-every-2-days",
+            "fn": "translate",
+            "expression": "* * */2 * *"
+        },
+        {
+            "id": "increment-once-every-2-hours",
+            "fn": "translate",
+            "expression": "0 */2 * * *"
+        },
+        {
+            "id": "increment-twice-every-5-hours",
+            "fn": "translate",
+            "expression": "0 1,2/5 * * *"
+        },
+        {
+            "id": "increment-every-min-2-hours-out-of-5",
+            "fn": "translate",
+            "expression": "* 1,2/5 * * *"
+        },
+        {
+            "id": "increment-every-day-every-4-months",
+            "fn": "translate",
+            "expression": "0 0 * */4 *"
+        },
+        {
+            "id": "increment-chained-hours",
+            "fn": "translate",
+            "expression": "* */2 * * *"
+        },
+        {
+            "id": "increment-chained-hours-on-day",
+            "fn": "translate",
+            "expression": "* 1/3 2 * *"
+        },
+        {
+            "id": "increment-dom-multiple-per-increment",
+            "fn": "translate",
+            "expression": "0 0 1-3/5 * *"
+        },
+        {
+            "id": "increment-months-multiple-per-increment-php-quirk",
+            "fn": "translate",
+            "expression": "0 0 1 1-3/5 *"
+        },
+        {
+            "id": "increment-dow-every-2",
+            "fn": "translate",
+            "expression": "0 0 * * */2"
+        },
+        {
+            "id": "increment-dow-multiple-per-increment",
+            "fn": "translate",
+            "expression": "0 0 * * 1-3/2"
+        },
+        {
+            "id": "increment-once-every-2-hours-monday",
+            "fn": "translate",
+            "expression": "0 */2 * * 1"
+        },
+        {
+            "id": "macro-reboot",
+            "fn": "translate",
+            "expression": "@reboot"
+        },
+        {
+            "id": "macro-yearly",
+            "fn": "translate",
+            "expression": "@yearly"
+        },
+        {
+            "id": "macro-annually",
+            "fn": "translate",
+            "expression": "@annually"
+        },
+        {
+            "id": "macro-monthly",
+            "fn": "translate",
+            "expression": "@monthly"
+        },
+        {
+            "id": "macro-weekly",
+            "fn": "translate",
+            "expression": "@weekly"
+        },
+        {
+            "id": "macro-daily",
+            "fn": "translate",
+            "expression": "@daily"
+        },
+        {
+            "id": "macro-midnight",
+            "fn": "translate",
+            "expression": "@midnight"
+        },
+        {
+            "id": "macro-hourly",
+            "fn": "translate",
+            "expression": "@hourly"
+        },
+        {
+            "id": "time-12h-1030pm",
+            "fn": "translate",
+            "expression": "30 22 * * *"
+        },
+        {
+            "id": "time-24h-2230",
+            "fn": "translate",
+            "expression": "30 22 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-6am-no-min",
+            "fn": "translate",
+            "expression": "* 6 * * *"
+        },
+        {
+            "id": "time-24h-600-no-min",
+            "fn": "translate",
+            "expression": "* 6 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-midnight-0005",
+            "fn": "translate",
+            "expression": "5 0 * * *"
+        },
+        {
+            "id": "time-24h-midnight-0005",
+            "fn": "translate",
+            "expression": "5 0 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-noon-1205",
+            "fn": "translate",
+            "expression": "5 12 * * *"
+        },
+        {
+            "id": "time-24h-noon-1205",
+            "fn": "translate",
+            "expression": "5 12 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-noon-no-min",
+            "fn": "translate",
+            "expression": "* 12 * * *"
+        },
+        {
+            "id": "time-24h-noon-no-min",
+            "fn": "translate",
+            "expression": "* 12 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-midnight-no-min",
+            "fn": "translate",
+            "expression": "* 0 * * *"
+        },
+        {
+            "id": "time-24h-midnight-no-min",
+            "fn": "translate",
+            "expression": "* 0 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "time-12h-1300",
+            "fn": "translate",
+            "expression": "0 13 * * *"
+        },
+        {
+            "id": "time-24h-1300",
+            "fn": "translate",
+            "expression": "0 13 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "edge-extra-sixth-field-ignored",
+            "fn": "translate",
+            "expression": "* * * * * extra"
+        },
+        {
+            "id": "edge-zero-step",
+            "fn": "translate",
+            "expression": "*/0 * * * *"
+        },
+        {
+            "id": "edge-hour-25-12h",
+            "fn": "translate",
+            "expression": "0 25 * * *"
+        },
+        {
+            "id": "edge-hour-25-24h",
+            "fn": "translate",
+            "expression": "0 25 * * *",
+            "time_format_24h": true
+        },
+        {
+            "id": "edge-minute-99",
+            "fn": "translate",
+            "expression": "99 * * * *"
+        },
+        {
+            "id": "edge-dom-32",
+            "fn": "translate",
+            "expression": "0 0 32 * *"
+        },
+        {
+            "id": "edge-trailing-space",
+            "fn": "translate",
+            "expression": "0 0 32 * * "
+        },
+        {
+            "id": "parse-type-every",
+            "fn": "parse_type",
+            "field": "*"
+        },
+        {
+            "id": "parse-type-once-zero",
+            "fn": "parse_type",
+            "field": "0"
+        },
+        {
+            "id": "parse-type-once-fifteen",
+            "fn": "parse_type",
+            "field": "15"
+        },
+        {
+            "id": "parse-type-multiple-list",
+            "fn": "parse_type",
+            "field": "1,2,5"
+        },
+        {
+            "id": "parse-type-multiple-range",
+            "fn": "parse_type",
+            "field": "1-5"
+        },
+        {
+            "id": "parse-type-range-of-one",
+            "fn": "parse_type",
+            "field": "8-8"
+        },
+        {
+            "id": "parse-type-inverted-range",
+            "fn": "parse_type",
+            "field": "5-2"
+        },
+        {
+            "id": "parse-type-increment-every",
+            "fn": "parse_type",
+            "field": "*/2"
+        },
+        {
+            "id": "parse-type-increment-once",
+            "fn": "parse_type",
+            "field": "1/2"
+        },
+        {
+            "id": "parse-type-increment-list",
+            "fn": "parse_type",
+            "field": "1,3/4"
+        },
+        {
+            "id": "parse-type-increment-range",
+            "fn": "parse_type",
+            "field": "1-3/5"
+        },
+        {
+            "id": "parse-type-invalid-mixed",
+            "fn": "parse_type",
+            "field": "1,2-3"
+        },
+        {
+            "id": "parse-type-invalid-double-slash",
+            "fn": "parse_type",
+            "field": "1/2/3"
+        },
+        {
+            "id": "parse-type-invalid-empty-step",
+            "fn": "parse_type",
+            "field": "*/"
+        },
+        {
+            "id": "parse-type-invalid-empty-base",
+            "fn": "parse_type",
+            "field": "/2"
+        },
+        {
+            "id": "parse-type-invalid-alpha",
+            "fn": "parse_type",
+            "field": "A"
+        },
+        {
+            "id": "parse-type-invalid-empty",
+            "fn": "parse_type",
+            "field": ""
+        }
+    ]
+}
