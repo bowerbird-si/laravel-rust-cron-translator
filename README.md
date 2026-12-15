@@ -56,18 +56,19 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-cron-translator/blo
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-cron-translator` | none | — | — | 1.99 |
+| `laravel-rust-cron-translator` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-cron-translator-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-9 tests · 455 PHP fixtures (counted by `kit readme`)
+13 tests · 455 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
 ## Related packages
 
 - [`laravel-go-cron-translator`](https://github.com/bowerbird-si/laravel-go-cron-translator): the Go version of this package.
+- [`laravel-rust-cron`](https://github.com/bowerbird-si/laravel-rust-cron): parse cron expressions and compute run dates with timezones and DST.
 <!-- /kit:related -->
 
 ## Contributing
