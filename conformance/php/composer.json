@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-cron-translator-conformance",
+    "description": "The PHP oracle for laravel-rust-cron-translator's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "lorisleiva/cron-translator": "v0.5.2"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
