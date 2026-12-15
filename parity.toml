@@ -27,7 +27,7 @@ count = 455
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
 # ---------------------------------------------------------------------------
@@ -37,38 +37,79 @@ verified = 2026-12-15
 [[ability]]
 id = "translate.every_once"
 upstream = "CronTranslator::translate($cron) across all 32 Every/Once combinations, field ordering, dropped Every fields, and mbUcfirst capitalization"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "conformance/fixtures/core.json#every-once-00-every-minute",
+  "conformance/fixtures/core.json#every-once-24-every-day-12am",
+  "conformance/fixtures/core.json#every-once-31-sundays-january-first-12am",
+]
 
 [[ability]]
 id = "translate.multiple"
 upstream = "CronTranslator::translate($cron) for comma lists and ranges, including single-element and inverted ranges collapsing to Once"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "conformance/fixtures/core.json#multiple-twice-an-hour",
+  "conformance/fixtures/core.json#multiple-5-days-2-months",
+  "conformance/fixtures/core.json#multiple-range-of-one-hour",
+  "conformance/fixtures/core.json#multiple-inverted-range-hour",
+]
 
 [[ability]]
 id = "translate.increment"
 upstream = "CronTranslator::translate($cron) for step expressions, chained hour increments, and multi-count field increments"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "conformance/fixtures/core.json#increment-every-2-min",
+  "conformance/fixtures/core.json#increment-range-min",
+  "conformance/fixtures/core.json#increment-chained-hours",
+  "conformance/fixtures/core.json#increment-months-multiple-per-increment-php-quirk",
+]
 
 [[ability]]
 id = "translate.weekday_discrete_list"
 upstream = "DaysOfWeekField::isDiscreteList() and getFormattedDiscreteList() with locale connector.and"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::parsed_expression_exposes_fields_and_positions",
+  "conformance/fixtures/core.json#weekday-discrete-two",
+  "conformance/fixtures/core.json#weekday-discrete-three",
+  "conformance/fixtures/core.json#weekday-discrete-sat-sun-zero",
+]
 
 [[ability]]
 id = "translate.extended_macros"
 upstream = "Extended @-macros (@reboot, @yearly, @annually, @monthly, @weekly, @daily, @midnight, @hourly)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::missing_translation_keys_return_typed_error",
+  "conformance/fixtures/core.json#macro-reboot",
+  "conformance/fixtures/core.json#macro-yearly",
+  "conformance/fixtures/core.json#macro-midnight",
+]
 
 [[ability]]
 id = "translate.time_format"
 upstream = "HoursField::format() 12-hour and 24-hour formatting, minute zero-padding, and localized am/pm suffixes"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::all_twenty_locales_match_php",
+  "conformance/fixtures/core.json#time-12h-1030pm",
+  "conformance/fixtures/core.json#time-24h-2230",
+  "conformance/fixtures/locales.json#locale-ru-am-suffix",
+]
 
 # ---------------------------------------------------------------------------
 # Localization and pluralization
@@ -77,14 +118,27 @@ core = true
 [[ability]]
 id = "translate.locales"
 upstream = "All 20 built-in locales (ar, cs, da, de, en, es, fr, hi, lv, nl, pl, pt, ro, ru, sk, tr, ua, vi, zh, zh-TW) with nominative and dative cases"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::all_twenty_locales_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::custom_translations_and_instance_api_work",
+  "conformance/fixtures/locales.json#locale-fr-daily-2230-24h",
+  "conformance/fixtures/locales.json#locale-ru-april-22nd",
+  "conformance/fixtures/locales.json#locale-zh_tw-april-22nd",
+]
 
 [[ability]]
 id = "translate.pluralize"
 upstream = "CronExpression::pluralize($input) Slavic 3-form and 2-form count-based declension"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::pluralize_matches_php",
+  "conformance/fixtures/pluralize.json#pluralize-ru-upstream-test",
+  "conformance/fixtures/pluralize.json#pluralize-en-upstream-test",
+  "conformance/fixtures/pluralize.json#pluralize-ru-twenty-one",
+]
 
 # ---------------------------------------------------------------------------
 # Parsing, errors, and locale loading
@@ -93,16 +147,36 @@ core = true
 [[ability]]
 id = "parse.field_types"
 upstream = "CronType::parse($expression) and Every, Increment, Multiple, Once constructors"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "conformance/fixtures/core.json#parse-type-every",
+  "conformance/fixtures/core.json#parse-type-multiple-range",
+  "conformance/fixtures/core.json#parse-type-increment-range",
+]
 
 [[ability]]
 id = "parse.errors"
 upstream = "CronParsingException for malformed expressions, invalid syntax, out-of-range months or weekdays, and missing translations"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::errors_and_locale_loader_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::input_length_bounds_are_enforced",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::missing_translation_keys_return_typed_error",
+  "conformance/fixtures/errors.json#error-mixed-list-range",
+  "conformance/fixtures/errors.json#error-month-thirteen",
+  "conformance/fixtures/errors.json#error-weekday-eight",
+]
 
 [[ability]]
 id = "loader.translations"
 upstream = "LanguageLoader loading bundled locale tables and raising TranslationFileMissingException for unknown locales"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::errors_and_locale_loader_match_php",
+  "conformance/fixtures/errors.json#loader-valid-en",
+  "conformance/fixtures/errors.json#loader-valid-zh-tw",
+  "conformance/fixtures/errors.json#loader-missing-xx",
+]

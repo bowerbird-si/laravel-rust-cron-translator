@@ -1,0 +1,25 @@
+[package]
+name = "laravel-rust-cron-translator-core"
+description = "Rust port of lorisleiva/cron-translator: framework-free cron expression translator into human-readable sentences across 20 locales. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-cron-translator-core"
+readme = "README.md"
+keywords = ["laravel", "cron", "cron-translator", "i18n", "lorisleiva"]
+categories = ["date-and-time", "internationalization"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
