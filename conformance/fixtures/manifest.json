@@ -6,10 +6,10 @@
         "lorisleiva/cron-translator": "v0.5.2"
     },
     "files": {
-        "core.json": 131,
-        "errors.json": 24,
-        "locales.json": 280,
-        "pluralize.json": 20
+        "core.json": 172,
+        "errors.json": 52,
+        "locales.json": 289,
+        "pluralize.json": 48
     },
-    "total_cases": 455
+    "total_cases": 561
 }

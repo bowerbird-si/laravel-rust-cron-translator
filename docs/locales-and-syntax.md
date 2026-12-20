@@ -15,7 +15,9 @@ Five-field expressions are split on single ASCII spaces (`minute hour day-of-mon
 
 Discrete comma-separated weekday lists (`0 9 * * 1,3,5`) format weekday names joined with the locale's `connector.and` template whenever the day-of-month field is an undropped `*`. Both `0` and `7` represent Sunday.
 
-Mixed tokens such as `1,2-3`, stacked slashes such as `1/2/3`, month values outside `1..=12` (when formatted as `Once`), and weekday values outside `0..=7` (when formatted as `Once`) return `CronTranslatorError::ParseError`.
+Mixed tokens such as `1,2-3`, stacked slashes such as `1/2/3`, month values outside `1..=12` (when formatted as `Once`), and weekday values outside `0..=7` (when formatted as `Once`) return `CronTranslatorError::ParseError`. So does a number wider than 64 bits, where PHP saturates it ([Migrating from PHP](migrating-from-php.md#differences-from-php)).
+
+Nothing is trimmed: fields are split on single spaces. As in PHP, one final newline is accepted after a numeric field (`0 9 * * 1` plus a newline) but not after `*`. Trim lines read from files.
 
 ## Extended `@`-macros
 

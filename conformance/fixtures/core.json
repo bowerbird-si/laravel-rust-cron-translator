@@ -1234,6 +1234,419 @@
                 "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
                 "error_message": "Failed to parse the following CRON expression: "
             }
+        },
+        {
+            "id": "parse-type-newline-after-once",
+            "fn": "parse_type",
+            "field": "5\n",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 5,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-newline-after-list",
+            "fn": "parse_type",
+            "field": "1,2\n",
+            "out": {
+                "ok": true,
+                "type": "Multiple",
+                "value": null,
+                "count": 2,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-newline-after-range",
+            "fn": "parse_type",
+            "field": "1-3\n",
+            "out": {
+                "ok": true,
+                "type": "Multiple",
+                "value": null,
+                "count": 3,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-newline-after-step",
+            "fn": "parse_type",
+            "field": "*/2\n",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 1,
+                "increment": 2
+            }
+        },
+        {
+            "id": "parse-type-invalid-newline-after-wildcard",
+            "fn": "parse_type",
+            "field": "*\n",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: *\n"
+            }
+        },
+        {
+            "id": "parse-type-invalid-two-newlines",
+            "fn": "parse_type",
+            "field": "5\n\n",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 5\n\n"
+            }
+        },
+        {
+            "id": "parse-type-invalid-newline-before-slash",
+            "fn": "parse_type",
+            "field": "1\n/2",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1\n/2"
+            }
+        },
+        {
+            "id": "parse-type-leading-zeros",
+            "fn": "parse_type",
+            "field": "007",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 7,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-all-zeros",
+            "fn": "parse_type",
+            "field": "00",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 0,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-range-of-zero",
+            "fn": "parse_type",
+            "field": "0-0",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 0,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-step-with-leading-zeros",
+            "fn": "parse_type",
+            "field": "*/00",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 1,
+                "increment": 0
+            }
+        },
+        {
+            "id": "parse-type-step-from-once",
+            "fn": "parse_type",
+            "field": "0/5",
+            "out": {
+                "ok": true,
+                "type": "Increment",
+                "value": null,
+                "count": 1,
+                "increment": 5
+            }
+        },
+        {
+            "id": "parse-type-int-max",
+            "fn": "parse_type",
+            "field": "9223372036854775807",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 9223372036854775807,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-range-at-int-limit",
+            "fn": "parse_type",
+            "field": "9223372036854775806-9223372036854775807",
+            "out": {
+                "ok": true,
+                "type": "Multiple",
+                "value": null,
+                "count": 2,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-inverted-range-at-int-limit",
+            "fn": "parse_type",
+            "field": "9223372036854775807-0",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 9223372036854775807,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "parse-type-invalid-range-length-overflow",
+            "fn": "parse_type",
+            "field": "0-9223372036854775807",
+            "out": {
+                "ok": false,
+                "error_class": "TypeError",
+                "error_message": "Lorisleiva\\CronTranslator\\CronType::multiple(): Argument #1 ($count) must be of type int, float given, called in /work/conformance/php/vendor/lorisleiva/cron-translator/src/CronType.php on line 118"
+            }
+        },
+        {
+            "id": "parse-type-invalid-leading-comma",
+            "fn": "parse_type",
+            "field": ",5",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: ,5"
+            }
+        },
+        {
+            "id": "parse-type-invalid-double-comma",
+            "fn": "parse_type",
+            "field": "1,,2",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1,,2"
+            }
+        },
+        {
+            "id": "weekday-discrete-skips-64-bit-day",
+            "fn": "translate",
+            "expression": "0 9 * * 1,99999999999999999999",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-skips-leading-64-bit-day",
+            "fn": "translate",
+            "expression": "0 9 * * 99999999999999999999,1",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 9:00am"
+            }
+        },
+        {
+            "id": "weekday-discrete-leading-zeros-are-sunday",
+            "fn": "translate",
+            "expression": "0 9 * * 1,007",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday and Sunday at 9:00am"
+            }
+        },
+        {
+            "id": "edge-int-max-hour-12h",
+            "fn": "translate",
+            "expression": "* 9223372036854775807 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 7pm"
+            }
+        },
+        {
+            "id": "edge-int-max-hour-24h",
+            "fn": "translate",
+            "expression": "* 9223372036854775807 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 9223372036854775807:00"
+            }
+        },
+        {
+            "id": "edge-int-max-day",
+            "fn": "translate",
+            "expression": "* * 9223372036854775807 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on the 9223372036854775807th of every month"
+            }
+        },
+        {
+            "id": "edge-int-max-range",
+            "fn": "translate",
+            "expression": "9223372036854775806-9223372036854775807 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice an hour"
+            }
+        },
+        {
+            "id": "edge-int-max-step",
+            "fn": "translate",
+            "expression": "*/9223372036854775807 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 9223372036854775807 minutes"
+            }
+        },
+        {
+            "id": "edge-day-zero",
+            "fn": "translate",
+            "expression": "0 0 0 * *",
+            "out": {
+                "ok": true,
+                "translation": "The 0th of every month at 12:00am"
+            }
+        },
+        {
+            "id": "edge-hour-36-12h",
+            "fn": "translate",
+            "expression": "* 36 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 12pm"
+            }
+        },
+        {
+            "id": "edge-weekday-range-0-to-7",
+            "fn": "translate",
+            "expression": "0 9 * * 0-7",
+            "out": {
+                "ok": true,
+                "translation": "Every day 8 days a week at 9:00am"
+            }
+        },
+        {
+            "id": "edge-weekday-list-over-step",
+            "fn": "translate",
+            "expression": "0 9 * * 1,2/2",
+            "out": {
+                "ok": true,
+                "translation": "Every day 2 days of the week out of 2 at 9:00am"
+            }
+        },
+        {
+            "id": "edge-trailing-spaces-ignored",
+            "fn": "translate",
+            "expression": "* * * * *  ",
+            "out": {
+                "ok": true,
+                "translation": "Every minute"
+            }
+        },
+        {
+            "id": "edge-newline-after-minute",
+            "fn": "translate",
+            "expression": "5\n * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "edge-newline-after-step",
+            "fn": "translate",
+            "expression": "*/2\n * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every 2 minutes"
+            }
+        },
+        {
+            "id": "edge-newline-after-list",
+            "fn": "translate",
+            "expression": "1,2\n * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Twice an hour"
+            }
+        },
+        {
+            "id": "edge-newline-after-range",
+            "fn": "translate",
+            "expression": "1-3\n * * * *",
+            "out": {
+                "ok": true,
+                "translation": "3 times an hour"
+            }
+        },
+        {
+            "id": "edge-newline-after-weekday",
+            "fn": "translate",
+            "expression": "0 9 * * 1\n",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday at 9:00am"
+            }
+        },
+        {
+            "id": "edge-newline-after-weekday-list",
+            "fn": "translate",
+            "expression": "0 9 * * 1,3\n",
+            "out": {
+                "ok": true,
+                "translation": "Every Monday and Wednesday at 9:00am"
+            }
+        },
+        {
+            "id": "time-12h-11am",
+            "fn": "translate",
+            "expression": "0 11 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 11:00am"
+            }
+        },
+        {
+            "id": "time-12h-11pm",
+            "fn": "translate",
+            "expression": "0 23 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every day at 11:00pm"
+            }
+        },
+        {
+            "id": "time-24h-2300",
+            "fn": "translate",
+            "expression": "0 23 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every day at 23:00"
+            }
+        },
+        {
+            "id": "time-12h-11pm-no-min",
+            "fn": "translate",
+            "expression": "* 23 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 11pm"
+            }
         }
     ]
 }

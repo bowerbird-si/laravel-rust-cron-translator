@@ -10,6 +10,30 @@ Diagnose common errors from `laravel-rust-cron-translator`, including parse fail
 
 **Fix:** Normalize expressions to numeric fields and lowercase macros before calling `translate`. If you need full Vixie/Quartz schedule evaluation (`L`, `W`, `#`, `?`, `MON-FRI`), use [laravel-rust-cron](https://oss.bowerbird.si/cron/) alongside this crate.
 
+## `CronTranslatorError::ParseError` on a line read from a crontab
+
+**Symptom:** A schedule that runs in a crontab fails with `ParseError`, for example `0 0 * * *` followed by a newline.
+
+**Cause:** Fields are split on single spaces and nothing is trimmed. As in PHP, one final newline is accepted after a numeric field (`0 9 * * 1` plus a newline), but not after `*`, and a Windows line ending keeps its carriage return.
+
+**Fix:** Trim the line first: `translate(line.trim())`.
+
+## `CronTranslatorError::ParseError` on a very large number
+
+**Symptom:** `* 99999999999999999999 * * *` returns `ParseError` where PHP returns a sentence containing `9223372036854775807`.
+
+**Cause:** Field values are 64-bit integers. PHP saturates the number instead of rejecting it.
+
+**Fix:** Check the value's range before translating; no cron field holds a number above 59.
+
+## `CronTranslatorError::MissingPluralForm` from a custom template
+
+**Symptom:** Translation fails with `MissingPluralForm { count: 15, form: 2, token: "{minute}" }` after a template was replaced through `Translations::fields_mut`.
+
+**Cause:** The token has one form and its count needs another: `15 {minute}` needs a third form. PHP throws a `TypeError` here.
+
+**Fix:** Give the token the forms its locale uses, `{minute|minutes}` for English or three forms for a Slavic locale.
+
 ## `CronTranslatorError::MissingTranslation` for `@reboot` or Polish weekday lists
 
 **Symptom:** Translating `@reboot` in `fr` (or 12 other locales) returns `MissingTranslation { locale: "fr", key: "extended.@reboot" }`, or translating `0 9 * * 1,4` in `pl` returns `MissingTranslation { locale: "pl", key: "connector.and" }`.

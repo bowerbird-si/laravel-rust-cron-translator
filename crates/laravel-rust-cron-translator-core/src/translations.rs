@@ -93,6 +93,8 @@ impl CountableTable {
     }
 
     /// Format a countable value for `number` and `case`, replacing `:number` with `number`.
+    ///
+    /// PHP equivalent: `CronExpression::langCountable($type, $number, $case = 'nominative')`.
     #[must_use]
     pub fn format(&self, number: i64, case: GrammaticalCase) -> String {
         let template = match self {
@@ -342,8 +344,16 @@ impl Translations {
     /// Render a template string with `:key` placeholder replacements and pluralization.
     ///
     /// PHP equivalent: `CronExpression::lang($key, $replacements)`.
-    #[must_use]
-    pub fn render_template(&self, template: &str, replacements: &[(&str, &str)]) -> String {
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CronTranslatorError::MissingPluralForm`] when a plural token in the rendered string
+    /// has one form and its count needs another, for example `2 {day}`.
+    pub fn render_template(
+        &self,
+        template: &str,
+        replacements: &[(&str, &str)],
+    ) -> Result<String, CronTranslatorError> {
         let mut out = template.to_owned();
         for (key, value) in replacements {
             let needle = format!(":{key}");

@@ -54,64 +54,70 @@ impl CronType {
 
     /// Parse a single cron field token into its [`CronType`].
     ///
-    /// PHP equivalent: `CronType::parse($expression)`.
+    /// PHP equivalent: `CronType::parse($expression)`. One final newline is ignored, because PHP's
+    /// patterns end in `$`: `"5\n"` parses like `"5"`, while `"*\n"` and `"5\n\n"` are rejected.
     ///
     /// # Errors
     ///
     /// Returns [`CronTranslatorError::ParseError`] when `expression` does not match `*`,
     /// a fixed integer, a comma list of integers, an integer range, or a single-slash step
-    /// expression over one of those shapes.
+    /// expression over one of those shapes. A number wider than 64 bits is rejected too; PHP
+    /// saturates it to `PHP_INT_MAX` instead (the README's "Differences from PHP").
     pub fn parse(expression: &str) -> Result<Self, CronTranslatorError> {
-        // Parse "*".
+        let field = php_field(expression);
+        let invalid = || CronTranslatorError::ParseError {
+            expression: expression.to_owned(),
+        };
+
+        // Parse "*": PHP compares the whole field, newline included.
         if expression == "*" {
             return Ok(Self::Every);
         }
 
         // Parse fixed values like "1".
-        if is_ascii_digits(expression) {
-            let value = parse_non_negative_i64(expression)?;
-            return Ok(Self::Once { value });
+        if is_ascii_digits(field) {
+            return Ok(Self::Once {
+                value: parse_digits(field).ok_or_else(invalid)?,
+            });
         }
 
         // Parse multiple values like "1,2,5".
-        if is_discrete_number_list(expression) {
-            let count = expression.split(',').count();
-            let count = i64::try_from(count).map_err(|_| CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            })?;
-            return Ok(Self::Multiple { count });
+        if is_discrete_number_list(field) {
+            return Ok(Self::Multiple {
+                count: i64::try_from(field.split(',').count()).map_err(|_| invalid())?,
+            });
         }
 
         // Parse ranges like "1-5".
-        if let Some((start_str, end_str)) = expression.split_once('-')
+        if let Some((start_str, end_str)) = field.split_once('-')
             && is_ascii_digits(start_str)
             && is_ascii_digits(end_str)
         {
-            let start = parse_non_negative_i64(start_str)?;
-            let end = parse_non_negative_i64(end_str)?;
-            let count = end
-                .checked_sub(start)
-                .and_then(|diff| diff.checked_add(1))
-                .ok_or_else(|| CronTranslatorError::ParseError {
-                    expression: expression.to_owned(),
-                })?;
-            return if count > 1 {
-                Ok(Self::Multiple { count })
-            } else {
-                Ok(Self::Once { value: start })
+            let (Some(start), Some(end)) = (parse_digits(start_str), parse_digits(end_str)) else {
+                return Err(invalid());
             };
+            // A range whose length overflows `i64` has no count to translate.
+            let Some(count) = end.checked_sub(start).and_then(|diff| diff.checked_add(1)) else {
+                return Err(invalid());
+            };
+            return Ok(if count > 1 {
+                Self::Multiple { count }
+            } else {
+                Self::Once { value: start }
+            });
         }
 
-        // Parse increments like "*/2", "1/2", "1,3/4", "1-4/10".
-        if let Some((base, step_str)) = expression.rsplit_once('/')
+        // Parse increments like "*/2", "1/2", "1,3/4", "1-4/10". PHP's `.+` before the slash
+        // matches anything but a newline.
+        if let Some((base, step_str)) = field.rsplit_once('/')
             && !base.is_empty()
+            && !base.contains('\n')
             && is_ascii_digits(step_str)
         {
-            let step = parse_non_negative_i64(step_str)?;
-            let range = Self::parse(base).map_err(|_| CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            })?;
-            return match range {
+            let Some(step) = parse_digits(step_str) else {
+                return Err(invalid());
+            };
+            return match Self::parse(base).map_err(|_| invalid())? {
                 Self::Every | Self::Once { .. } => Ok(Self::Increment {
                     increment: step,
                     count: 1,
@@ -120,15 +126,11 @@ impl CronType {
                     increment: step,
                     count,
                 }),
-                Self::Increment { .. } => Err(CronTranslatorError::ParseError {
-                    expression: expression.to_owned(),
-                }),
+                Self::Increment { .. } => Err(invalid()),
             };
         }
 
-        Err(CronTranslatorError::ParseError {
-            expression: expression.to_owned(),
-        })
+        Err(invalid())
     }
 
     /// Return `true` when this field is [`CronType::Every`].
@@ -196,6 +198,12 @@ impl CronType {
     }
 }
 
+/// A field as PHP's patterns see it. They end in `$`, which also matches right before one final
+/// newline: `5\n` parses like `5`. `"*"` is compared with `===` and keeps its newline.
+pub(crate) fn php_field(raw: &str) -> &str {
+    raw.strip_suffix('\n').unwrap_or(raw)
+}
+
 pub(crate) fn is_ascii_digits(input: &str) -> bool {
     !input.is_empty() && input.bytes().all(|b| b.is_ascii_digit())
 }
@@ -211,10 +219,7 @@ pub(crate) fn is_discrete_number_list(input: &str) -> bool {
     count >= 2
 }
 
-fn parse_non_negative_i64(digits: &str) -> Result<i64, CronTranslatorError> {
-    digits
-        .parse::<i64>()
-        .map_err(|_| CronTranslatorError::ParseError {
-            expression: digits.to_owned(),
-        })
+/// Parse an ASCII digit string; `None` when it is wider than 64 bits.
+pub(crate) fn parse_digits(digits: &str) -> Option<i64> {
+    digits.parse::<i64>().ok()
 }

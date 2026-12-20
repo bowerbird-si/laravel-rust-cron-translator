@@ -152,7 +152,8 @@ impl CronTranslator {
     /// # Errors
     ///
     /// Returns [`CronTranslatorError`] if `expression` is invalid, exceeds [`MAX_EXPRESSION_LEN`],
-    /// or needs a translation template omitted by this locale.
+    /// needs a translation template omitted by this locale, or a plural token lacks the form its
+    /// count needs.
     pub fn translate_expression(&self, expression: &str) -> Result<String, CronTranslatorError> {
         translate_with_translations(expression, &self.translations, self.time_format_24h)
     }
@@ -174,7 +175,8 @@ impl CronTranslator {
     ///
     /// # Errors
     ///
-    /// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, or parsing fails.
+    /// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, parsing fails,
+    /// or a plural token lacks the form its count needs.
     pub fn translate_in(expression: &str, locale: &str) -> Result<String, CronTranslatorError> {
         translate_in(expression, locale)
     }
@@ -185,7 +187,8 @@ impl CronTranslator {
     ///
     /// # Errors
     ///
-    /// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, or parsing fails.
+    /// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, parsing fails,
+    /// or a plural token lacks the form its count needs.
     pub fn translate_with(
         expression: &str,
         locale: &str,
@@ -199,7 +202,8 @@ impl CronTranslator {
     ///
     /// # Errors
     ///
-    /// Returns [`CronTranslatorError`] when the locale is unknown, a key is missing, or parsing fails.
+    /// Returns [`CronTranslatorError`] when the locale is unknown, a key is missing, parsing fails,
+    /// or a plural token lacks the form its count needs.
     pub fn translate_with_options(
         expression: &str,
         options: &TranslateOptions,
@@ -225,7 +229,8 @@ pub fn translate(expression: &str) -> Result<String, CronTranslatorError> {
 ///
 /// # Errors
 ///
-/// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, or parsing fails.
+/// Returns [`CronTranslatorError`] when `locale` is unknown, a key is missing, parsing fails, or a
+/// plural token lacks the form its count needs.
 pub fn translate_in(expression: &str, locale: &str) -> Result<String, CronTranslatorError> {
     CronTranslator::translate_with(expression, locale, false)
 }
@@ -236,7 +241,8 @@ pub fn translate_in(expression: &str, locale: &str) -> Result<String, CronTransl
 ///
 /// # Errors
 ///
-/// Returns [`CronTranslatorError`] when the locale is unknown, a key is missing, or parsing fails.
+/// Returns [`CronTranslatorError`] when the locale is unknown, a key is missing, parsing fails, or a
+/// plural token lacks the form its count needs.
 pub fn translate_with_options(
     expression: &str,
     options: &TranslateOptions,
@@ -249,7 +255,8 @@ pub fn translate_with_options(
 /// # Errors
 ///
 /// Returns [`CronTranslatorError`] when `expression` is invalid, exceeds [`MAX_EXPRESSION_LEN`],
-/// or requires a translation template omitted by `translations`.
+/// requires a translation template omitted by `translations`, or holds a plural token that lacks the
+/// form its count needs.
 pub fn translate_with_translations(
     expression: &str,
     translations: &Translations,

@@ -255,6 +255,288 @@
                 "error_class": "Lorisleiva\\CronTranslator\\TranslationFileMissingException",
                 "error_message": "Failed to load the translation file [days] from the locale [../en]."
             }
+        },
+        {
+            "id": "error-newline-after-wildcard",
+            "fn": "translate",
+            "expression": "* * * * *\n",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * * *\n"
+            }
+        },
+        {
+            "id": "error-newline-twice",
+            "fn": "translate",
+            "expression": "5\n\n * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 5\n\n * * * *"
+            }
+        },
+        {
+            "id": "error-newline-before-first-field",
+            "fn": "translate",
+            "expression": "\n* * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: \n* * * * *"
+            }
+        },
+        {
+            "id": "error-newline-inside-field",
+            "fn": "translate",
+            "expression": "5\nx * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 5\nx * * * *"
+            }
+        },
+        {
+            "id": "error-newline-after-space",
+            "fn": "translate",
+            "expression": "5 \n* * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 5 \n* * * *"
+            }
+        },
+        {
+            "id": "error-crlf-line-ending",
+            "fn": "translate",
+            "expression": "0 9 * * 1\r\n",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 0 9 * * 1\r\n"
+            }
+        },
+        {
+            "id": "error-newline-after-macro",
+            "fn": "translate",
+            "expression": "@reboot\n",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot\n"
+            }
+        },
+        {
+            "id": "error-macro-trailing-space",
+            "fn": "translate",
+            "expression": "@daily ",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @daily "
+            }
+        },
+        {
+            "id": "error-macro-leading-space",
+            "fn": "translate",
+            "expression": " @daily",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression:  @daily"
+            }
+        },
+        {
+            "id": "error-double-space",
+            "fn": "translate",
+            "expression": "1  * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1  * * * *"
+            }
+        },
+        {
+            "id": "error-tab-separator",
+            "fn": "translate",
+            "expression": "5\t* * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 5\t* * * *"
+            }
+        },
+        {
+            "id": "error-negative-minute",
+            "fn": "translate",
+            "expression": "-1 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: -1 * * * *"
+            }
+        },
+        {
+            "id": "error-plus-minute",
+            "fn": "translate",
+            "expression": "+1 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: +1 * * * *"
+            }
+        },
+        {
+            "id": "error-decimal-minute",
+            "fn": "translate",
+            "expression": "1.5 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 1.5 * * * *"
+            }
+        },
+        {
+            "id": "error-eastern-arabic-digit",
+            "fn": "translate",
+            "expression": "٥ * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: ٥ * * * *"
+            }
+        },
+        {
+            "id": "error-reboot-locale-without-key",
+            "fn": "translate",
+            "expression": "@reboot",
+            "locale": "fr",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: @reboot"
+            }
+        },
+        {
+            "id": "error-weekday-list-locale-without-connector",
+            "fn": "translate",
+            "expression": "0 9 * * 1,4",
+            "locale": "pl",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 0 9 * * 1,4"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-minute",
+            "fn": "translate",
+            "expression": "99999999999999999999 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-hour-12h",
+            "fn": "translate",
+            "expression": "* 99999999999999999999 * * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 7pm"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-hour-24h",
+            "fn": "translate",
+            "expression": "* 99999999999999999999 * * *",
+            "time_format_24h": true,
+            "out": {
+                "ok": true,
+                "translation": "Every minute at 9223372036854775807:00"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-day",
+            "fn": "translate",
+            "expression": "* * 99999999999999999999 * *",
+            "out": {
+                "ok": true,
+                "translation": "Every minute on the 9223372036854775807th of every month"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-range-with-one-value",
+            "fn": "translate",
+            "expression": "99999999999999999999-99999999999999999999 * * * *",
+            "out": {
+                "ok": true,
+                "translation": "Once an hour"
+            }
+        },
+        {
+            "id": "error-wider-than-64-bit-month",
+            "fn": "translate",
+            "expression": "* * * 99999999999999999999 *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * 99999999999999999999 *"
+            }
+        },
+        {
+            "id": "error-wider-than-64-bit-weekday",
+            "fn": "translate",
+            "expression": "* * * * 99999999999999999999",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: * * * * 99999999999999999999"
+            }
+        },
+        {
+            "id": "error-wider-than-64-bit-step",
+            "fn": "translate",
+            "expression": "*/99999999999999999999 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: */99999999999999999999 * * * *"
+            }
+        },
+        {
+            "id": "error-wider-than-64-bit-range",
+            "fn": "translate",
+            "expression": "0-99999999999999999999 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "Lorisleiva\\CronTranslator\\CronParsingException",
+                "error_message": "Failed to parse the following CRON expression: 0-99999999999999999999 * * * *"
+            }
+        },
+        {
+            "id": "wider-than-64-bit-field",
+            "fn": "parse_type",
+            "field": "99999999999999999999",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 9223372036854775807,
+                "count": null,
+                "increment": null
+            }
+        },
+        {
+            "id": "wider-than-64-bit-range-start",
+            "fn": "parse_type",
+            "field": "99999999999999999999-0",
+            "out": {
+                "ok": true,
+                "type": "Once",
+                "value": 9223372036854775807,
+                "count": null,
+                "increment": null
+            }
         }
     ]
 }

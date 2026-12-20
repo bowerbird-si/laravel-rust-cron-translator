@@ -188,6 +188,260 @@
                 "ok": true,
                 "output": "1 days and 5 days"
             }
+        },
+        {
+            "id": "pluralize-count-wider-than-64-bit-saturates",
+            "fn": "pluralize",
+            "input": "9223372036854776801 {day|days}",
+            "out": {
+                "ok": true,
+                "output": "9223372036854776801 days"
+            }
+        },
+        {
+            "id": "pluralize-count-wider-than-64-bit-three-forms",
+            "fn": "pluralize",
+            "input": "18446744073709551615 {day|days|xdays}",
+            "out": {
+                "ok": true,
+                "output": "18446744073709551615 xdays"
+            }
+        },
+        {
+            "id": "pluralize-one-form-count-one",
+            "fn": "pluralize",
+            "input": "1 {day}",
+            "out": {
+                "ok": true,
+                "output": "1 day"
+            }
+        },
+        {
+            "id": "pluralize-one-form-count-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {day}",
+            "out": {
+                "ok": true,
+                "output": "21 day"
+            }
+        },
+        {
+            "id": "pluralize-one-form-count-two-fails",
+            "fn": "pluralize",
+            "input": "2 {day}",
+            "out": {
+                "ok": false,
+                "error_class": "TypeError",
+                "error_message": "Lorisleiva\\CronTranslator\\CronExpression::declineCount(): Return value must be of type string, null returned"
+            }
+        },
+        {
+            "id": "pluralize-one-form-count-eleven-fails",
+            "fn": "pluralize",
+            "input": "11 {day}",
+            "out": {
+                "ok": false,
+                "error_class": "TypeError",
+                "error_message": "Lorisleiva\\CronTranslator\\CronExpression::declineCount(): Return value must be of type string, null returned"
+            }
+        },
+        {
+            "id": "pluralize-four-forms-ignore-the-rest",
+            "fn": "pluralize",
+            "input": "2 {a|b|c|d} 5 {a|b|c|d}",
+            "out": {
+                "ok": true,
+                "output": "2 c 5 c"
+            }
+        },
+        {
+            "id": "pluralize-tab-before-token",
+            "fn": "pluralize",
+            "input": "1\t{day|days}",
+            "out": {
+                "ok": true,
+                "output": "1\tday"
+            }
+        },
+        {
+            "id": "pluralize-carriage-return-before-token",
+            "fn": "pluralize",
+            "input": "1\r{day|days}",
+            "out": {
+                "ok": true,
+                "output": "1\rday"
+            }
+        },
+        {
+            "id": "pluralize-line-feed-before-token",
+            "fn": "pluralize",
+            "input": "1\n{day|days}",
+            "out": {
+                "ok": true,
+                "output": "1\nday"
+            }
+        },
+        {
+            "id": "pluralize-vertical-tab-before-token",
+            "fn": "pluralize",
+            "input": "1\u000b{day|days}",
+            "out": {
+                "ok": true,
+                "output": "1\u000bday"
+            }
+        },
+        {
+            "id": "pluralize-form-feed-before-token",
+            "fn": "pluralize",
+            "input": "1\f{day|days}",
+            "out": {
+                "ok": true,
+                "output": "1\fday"
+            }
+        },
+        {
+            "id": "pluralize-token-with-newline-is-skipped",
+            "fn": "pluralize",
+            "input": "1 {a\n} 2 {b|c}",
+            "out": {
+                "ok": true,
+                "output": "1 {a\n} 2 c"
+            }
+        },
+        {
+            "id": "pluralize-unclosed-token-takes-next-brace",
+            "fn": "pluralize",
+            "input": "1 {abc 2 {x}",
+            "out": {
+                "ok": true,
+                "output": "1 abc 2 {x"
+            }
+        },
+        {
+            "id": "pluralize-token-without-a-count-is-replaced",
+            "fn": "pluralize",
+            "input": "{a|b} 1 {a|b}",
+            "out": {
+                "ok": true,
+                "output": "a 1 a"
+            }
+        },
+        {
+            "id": "pluralize-extra-opening-brace",
+            "fn": "pluralize",
+            "input": "1 {{a|b}",
+            "out": {
+                "ok": true,
+                "output": "1 {a"
+            }
+        },
+        {
+            "id": "pluralize-extra-closing-brace",
+            "fn": "pluralize",
+            "input": "1 {a|b}}",
+            "out": {
+                "ok": true,
+                "output": "1 a}"
+            }
+        },
+        {
+            "id": "pluralize-negative-count-uses-digits",
+            "fn": "pluralize",
+            "input": "-1 {a|b}",
+            "out": {
+                "ok": true,
+                "output": "-1 a"
+            }
+        },
+        {
+            "id": "pluralize-decimal-count-uses-fraction",
+            "fn": "pluralize",
+            "input": "1.5 {a|b}",
+            "out": {
+                "ok": true,
+                "output": "1.5 b"
+            }
+        },
+        {
+            "id": "pluralize-underscore-count-uses-tail",
+            "fn": "pluralize",
+            "input": "1_000 {a|b}",
+            "out": {
+                "ok": true,
+                "output": "1_000 b"
+            }
+        },
+        {
+            "id": "pluralize-leading-zero-count",
+            "fn": "pluralize",
+            "input": "01 {a|b|c}",
+            "out": {
+                "ok": true,
+                "output": "01 a"
+            }
+        },
+        {
+            "id": "pluralize-empty-forms",
+            "fn": "pluralize",
+            "input": "1 {|} 2 {a|}",
+            "out": {
+                "ok": true,
+                "output": "1  2 "
+            }
+        },
+        {
+            "id": "pluralize-no-space-before-token",
+            "fn": "pluralize",
+            "input": "1{a|b}",
+            "out": {
+                "ok": true,
+                "output": "1{a|b}"
+            }
+        },
+        {
+            "id": "pluralize-unclosed-token",
+            "fn": "pluralize",
+            "input": "1 {a|b|c",
+            "out": {
+                "ok": true,
+                "output": "1 {a|b|c"
+            }
+        },
+        {
+            "id": "pluralize-eastern-arabic-digit",
+            "fn": "pluralize",
+            "input": "١ {a|b}",
+            "out": {
+                "ok": true,
+                "output": "١ {a|b}"
+            }
+        },
+        {
+            "id": "pluralize-empty-braces-scan-on",
+            "fn": "pluralize",
+            "input": "1 {} 2 {}",
+            "out": {
+                "ok": true,
+                "output": "1 } 2 {"
+            }
+        },
+        {
+            "id": "pluralize-last-count-decides",
+            "fn": "pluralize",
+            "input": "5 {a|b} 1 {a|b}",
+            "out": {
+                "ok": true,
+                "output": "5 a 1 a"
+            }
+        },
+        {
+            "id": "pluralize-longest-token-wins",
+            "fn": "pluralize",
+            "input": "1 {a|b} 2 {a|b|c}",
+            "out": {
+                "ok": true,
+                "output": "1 a 2 b"
+            }
         }
     ]
 }

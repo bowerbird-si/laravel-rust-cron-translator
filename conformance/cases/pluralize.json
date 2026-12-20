@@ -99,6 +99,146 @@
             "id": "pluralize-duplicate-forms",
             "fn": "pluralize",
             "input": "1 {day|days} and 5 {day|days}"
+        },
+        {
+            "id": "pluralize-count-wider-than-64-bit-saturates",
+            "fn": "pluralize",
+            "input": "9223372036854776801 {day|days}"
+        },
+        {
+            "id": "pluralize-count-wider-than-64-bit-three-forms",
+            "fn": "pluralize",
+            "input": "18446744073709551615 {day|days|xdays}"
+        },
+        {
+            "id": "pluralize-one-form-count-one",
+            "fn": "pluralize",
+            "input": "1 {day}"
+        },
+        {
+            "id": "pluralize-one-form-count-twenty-one",
+            "fn": "pluralize",
+            "input": "21 {day}"
+        },
+        {
+            "id": "pluralize-one-form-count-two-fails",
+            "fn": "pluralize",
+            "input": "2 {day}"
+        },
+        {
+            "id": "pluralize-one-form-count-eleven-fails",
+            "fn": "pluralize",
+            "input": "11 {day}"
+        },
+        {
+            "id": "pluralize-four-forms-ignore-the-rest",
+            "fn": "pluralize",
+            "input": "2 {a|b|c|d} 5 {a|b|c|d}"
+        },
+        {
+            "id": "pluralize-tab-before-token",
+            "fn": "pluralize",
+            "input": "1\t{day|days}"
+        },
+        {
+            "id": "pluralize-carriage-return-before-token",
+            "fn": "pluralize",
+            "input": "1\r{day|days}"
+        },
+        {
+            "id": "pluralize-line-feed-before-token",
+            "fn": "pluralize",
+            "input": "1\n{day|days}"
+        },
+        {
+            "id": "pluralize-vertical-tab-before-token",
+            "fn": "pluralize",
+            "input": "1\u000b{day|days}"
+        },
+        {
+            "id": "pluralize-form-feed-before-token",
+            "fn": "pluralize",
+            "input": "1\u000c{day|days}"
+        },
+        {
+            "id": "pluralize-token-with-newline-is-skipped",
+            "fn": "pluralize",
+            "input": "1 {a\n} 2 {b|c}"
+        },
+        {
+            "id": "pluralize-unclosed-token-takes-next-brace",
+            "fn": "pluralize",
+            "input": "1 {abc 2 {x}"
+        },
+        {
+            "id": "pluralize-token-without-a-count-is-replaced",
+            "fn": "pluralize",
+            "input": "{a|b} 1 {a|b}"
+        },
+        {
+            "id": "pluralize-extra-opening-brace",
+            "fn": "pluralize",
+            "input": "1 {{a|b}"
+        },
+        {
+            "id": "pluralize-extra-closing-brace",
+            "fn": "pluralize",
+            "input": "1 {a|b}}"
+        },
+        {
+            "id": "pluralize-negative-count-uses-digits",
+            "fn": "pluralize",
+            "input": "-1 {a|b}"
+        },
+        {
+            "id": "pluralize-decimal-count-uses-fraction",
+            "fn": "pluralize",
+            "input": "1.5 {a|b}"
+        },
+        {
+            "id": "pluralize-underscore-count-uses-tail",
+            "fn": "pluralize",
+            "input": "1_000 {a|b}"
+        },
+        {
+            "id": "pluralize-leading-zero-count",
+            "fn": "pluralize",
+            "input": "01 {a|b|c}"
+        },
+        {
+            "id": "pluralize-empty-forms",
+            "fn": "pluralize",
+            "input": "1 {|} 2 {a|}"
+        },
+        {
+            "id": "pluralize-no-space-before-token",
+            "fn": "pluralize",
+            "input": "1{a|b}"
+        },
+        {
+            "id": "pluralize-unclosed-token",
+            "fn": "pluralize",
+            "input": "1 {a|b|c"
+        },
+        {
+            "id": "pluralize-eastern-arabic-digit",
+            "fn": "pluralize",
+            "input": "١ {a|b}"
+        },
+        {
+            "id": "pluralize-empty-braces-scan-on",
+            "fn": "pluralize",
+            "input": "1 {} 2 {}"
+        },
+        {
+            "id": "pluralize-last-count-decides",
+            "fn": "pluralize",
+            "input": "5 {a|b} 1 {a|b}"
+        },
+        {
+            "id": "pluralize-longest-token-wins",
+            "fn": "pluralize",
+            "input": "1 {a|b} 2 {a|b|c}"
         }
     ]
 }

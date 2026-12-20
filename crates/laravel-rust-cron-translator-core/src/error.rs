@@ -39,4 +39,17 @@ pub enum CronTranslatorError {
         /// Maximum allowed byte length.
         max: usize,
     },
+
+    /// A plural token has one form where its count needs another, for example `2 {day}`; the token
+    /// needs a second form, `{day|days}`. PHP throws a `TypeError` from
+    /// `CronExpression::declineCount()` in the same situation.
+    #[error("plural form {form} for count {count} is missing from token {token}")]
+    MissingPluralForm {
+        /// The count the token was declined for.
+        count: u64,
+        /// The zero-based form the count needs (`1` or `2`).
+        form: usize,
+        /// The token as it appears in the template, braces included.
+        token: String,
+    },
 }

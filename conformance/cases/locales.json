@@ -1707,6 +1707,60 @@
             "fn": "translate",
             "expression": "10 15 22 4 1",
             "locale": "ar"
+        },
+        {
+            "id": "locale-ru-dropped-month-22nd",
+            "fn": "translate",
+            "expression": "0,30 12 22 * *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ua-dropped-month-22nd",
+            "fn": "translate",
+            "expression": "0,30 12 22 * *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ru-stepped-months-22nd",
+            "fn": "translate",
+            "expression": "0 0 22 */3 *",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ua-stepped-months-22nd",
+            "fn": "translate",
+            "expression": "0 0 22 */3 *",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-ru-wednesday-first-of-month",
+            "fn": "translate",
+            "expression": "0 9 1 * 3",
+            "locale": "ru"
+        },
+        {
+            "id": "locale-ua-wednesday-first-of-month",
+            "fn": "translate",
+            "expression": "0 9 1 * 3",
+            "locale": "ua"
+        },
+        {
+            "id": "locale-cs-wednesday-first-of-month",
+            "fn": "translate",
+            "expression": "0 9 1 * 3",
+            "locale": "cs"
+        },
+        {
+            "id": "locale-pl-wednesday-first-of-month",
+            "fn": "translate",
+            "expression": "0 9 1 * 3",
+            "locale": "pl"
+        },
+        {
+            "id": "locale-tr-wednesday-first-of-month",
+            "fn": "translate",
+            "expression": "0 9 1 * 3",
+            "locale": "tr"
         }
     ]
 }

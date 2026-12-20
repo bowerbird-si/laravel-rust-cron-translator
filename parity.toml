@@ -23,12 +23,12 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 455
+count = 561
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-15
+verified = 2026-12-20
 
 # ---------------------------------------------------------------------------
 # Core translation
@@ -44,6 +44,7 @@ tests = [
   "conformance/fixtures/core.json#every-once-00-every-minute",
   "conformance/fixtures/core.json#every-once-24-every-day-12am",
   "conformance/fixtures/core.json#every-once-31-sundays-january-first-12am",
+  "conformance/fixtures/core.json#edge-newline-after-weekday",
 ]
 
 [[ability]]
@@ -57,6 +58,7 @@ tests = [
   "conformance/fixtures/core.json#multiple-5-days-2-months",
   "conformance/fixtures/core.json#multiple-range-of-one-hour",
   "conformance/fixtures/core.json#multiple-inverted-range-hour",
+  "conformance/fixtures/core.json#edge-weekday-range-0-to-7",
 ]
 
 [[ability]]
@@ -70,6 +72,8 @@ tests = [
   "conformance/fixtures/core.json#increment-range-min",
   "conformance/fixtures/core.json#increment-chained-hours",
   "conformance/fixtures/core.json#increment-months-multiple-per-increment-php-quirk",
+  "conformance/fixtures/core.json#edge-int-max-step",
+  "conformance/fixtures/core.json#edge-weekday-list-over-step",
 ]
 
 [[ability]]
@@ -83,6 +87,9 @@ tests = [
   "conformance/fixtures/core.json#weekday-discrete-two",
   "conformance/fixtures/core.json#weekday-discrete-three",
   "conformance/fixtures/core.json#weekday-discrete-sat-sun-zero",
+  "conformance/fixtures/core.json#weekday-discrete-skips-64-bit-day",
+  "conformance/fixtures/core.json#weekday-discrete-leading-zeros-are-sunday",
+  "conformance/fixtures/core.json#edge-newline-after-weekday-list",
 ]
 
 [[ability]]
@@ -96,6 +103,7 @@ tests = [
   "conformance/fixtures/core.json#macro-reboot",
   "conformance/fixtures/core.json#macro-yearly",
   "conformance/fixtures/core.json#macro-midnight",
+  "conformance/fixtures/errors.json#error-macro-trailing-space",
 ]
 
 [[ability]]
@@ -109,6 +117,9 @@ tests = [
   "conformance/fixtures/core.json#time-12h-1030pm",
   "conformance/fixtures/core.json#time-24h-2230",
   "conformance/fixtures/locales.json#locale-ru-am-suffix",
+  "conformance/fixtures/core.json#edge-int-max-hour-24h",
+  "conformance/fixtures/core.json#time-12h-11am",
+  "conformance/fixtures/core.json#time-12h-11pm",
 ]
 
 # ---------------------------------------------------------------------------
@@ -126,6 +137,9 @@ tests = [
   "conformance/fixtures/locales.json#locale-fr-daily-2230-24h",
   "conformance/fixtures/locales.json#locale-ru-april-22nd",
   "conformance/fixtures/locales.json#locale-zh_tw-april-22nd",
+  "conformance/fixtures/locales.json#locale-ru-dropped-month-22nd",
+  "conformance/fixtures/locales.json#locale-ua-stepped-months-22nd",
+  "conformance/fixtures/locales.json#locale-cs-wednesday-first-of-month",
 ]
 
 [[ability]]
@@ -137,7 +151,11 @@ tests = [
   "crates/laravel-rust-cron-translator-core/tests/conformance.rs::pluralize_matches_php",
   "conformance/fixtures/pluralize.json#pluralize-ru-upstream-test",
   "conformance/fixtures/pluralize.json#pluralize-en-upstream-test",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::missing_plural_form_is_a_typed_error",
   "conformance/fixtures/pluralize.json#pluralize-ru-twenty-one",
+  "conformance/fixtures/pluralize.json#pluralize-one-form-count-two-fails",
+  "conformance/fixtures/pluralize.json#pluralize-count-wider-than-64-bit-saturates",
+  "conformance/fixtures/pluralize.json#pluralize-longest-token-wins",
 ]
 
 # ---------------------------------------------------------------------------
@@ -154,6 +172,8 @@ tests = [
   "conformance/fixtures/core.json#parse-type-every",
   "conformance/fixtures/core.json#parse-type-multiple-range",
   "conformance/fixtures/core.json#parse-type-increment-range",
+  "conformance/fixtures/core.json#parse-type-newline-after-once",
+  "conformance/fixtures/core.json#parse-type-range-at-int-limit",
 ]
 
 [[ability]]
@@ -165,9 +185,26 @@ tests = [
   "crates/laravel-rust-cron-translator-core/tests/conformance.rs::errors_and_locale_loader_match_php",
   "crates/laravel-rust-cron-translator-core/tests/conformance.rs::input_length_bounds_are_enforced",
   "crates/laravel-rust-cron-translator-core/tests/conformance.rs::missing_translation_keys_return_typed_error",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::untrusted_input_never_panics",
   "conformance/fixtures/errors.json#error-mixed-list-range",
   "conformance/fixtures/errors.json#error-month-thirteen",
   "conformance/fixtures/errors.json#error-weekday-eight",
+  "conformance/fixtures/errors.json#error-newline-after-wildcard",
+  "conformance/fixtures/errors.json#error-wider-than-64-bit-step",
+  "conformance/fixtures/errors.json#error-crlf-line-ending",
+]
+
+[[ability]]
+id = "parse.integer_range"
+upstream = "CronType::parse($expression) for a number wider than 64 bits: PHP's (int) cast saturates it to PHP_INT_MAX and the translation goes on"
+status = "diverged"
+reason = "Field values are checked 64-bit integers, so a number wider than 64 bits is a parse error instead of a saturated value that PHP renders as `9223372036854775807:00` or `the 9223372036854775807th of every month`."
+tests = [
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::core_translations_and_field_types_match_php",
+  "crates/laravel-rust-cron-translator-core/tests/conformance.rs::errors_and_locale_loader_match_php",
+  "conformance/fixtures/errors.json#wider-than-64-bit-hour-12h",
+  "conformance/fixtures/errors.json#wider-than-64-bit-day",
+  "conformance/fixtures/errors.json#wider-than-64-bit-field",
 ]
 
 [[ability]]

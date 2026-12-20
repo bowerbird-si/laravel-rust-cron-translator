@@ -1,4 +1,4 @@
-use crate::cron_type::is_discrete_number_list;
+use crate::cron_type::{is_discrete_number_list, parse_digits, php_field};
 use crate::{CronTranslatorError, CronType, GrammaticalCase, MAX_EXPRESSION_LEN, Translations};
 
 /// Position of a field in a standard five-field cron expression.
@@ -63,7 +63,7 @@ impl CronField {
     /// PHP equivalent: `DaysOfWeekField::isDiscreteList()`.
     #[must_use]
     pub fn is_discrete_list(&self) -> bool {
-        self.cron_type.is_multiple() && is_discrete_number_list(&self.raw)
+        self.cron_type.is_multiple() && is_discrete_number_list(php_field(&self.raw))
     }
 }
 
@@ -100,27 +100,13 @@ impl CronExpression {
         }
 
         let mut parts = expression.split(' ');
-        let Some(p0) = parts.next() else {
-            return Err(CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            });
-        };
-        let Some(p1) = parts.next() else {
-            return Err(CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            });
-        };
-        let Some(p2) = parts.next() else {
-            return Err(CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            });
-        };
-        let Some(p3) = parts.next() else {
-            return Err(CronTranslatorError::ParseError {
-                expression: expression.to_owned(),
-            });
-        };
-        let Some(p4) = parts.next() else {
+        let (Some(minute), Some(hour), Some(day), Some(month), Some(weekday)) = (
+            parts.next(),
+            parts.next(),
+            parts.next(),
+            parts.next(),
+            parts.next(),
+        ) else {
             return Err(CronTranslatorError::ParseError {
                 expression: expression.to_owned(),
             });
@@ -128,11 +114,11 @@ impl CronExpression {
 
         Ok(Self {
             raw: expression.to_owned(),
-            minute: CronField::parse(FieldPosition::Minute, p0, expression)?,
-            hour: CronField::parse(FieldPosition::Hour, p1, expression)?,
-            day: CronField::parse(FieldPosition::DayOfMonth, p2, expression)?,
-            month: CronField::parse(FieldPosition::Month, p3, expression)?,
-            weekday: CronField::parse(FieldPosition::DayOfWeek, p4, expression)?,
+            minute: CronField::parse(FieldPosition::Minute, minute, expression)?,
+            hour: CronField::parse(FieldPosition::Hour, hour, expression)?,
+            day: CronField::parse(FieldPosition::DayOfMonth, day, expression)?,
+            month: CronField::parse(FieldPosition::Month, month, expression)?,
+            weekday: CronField::parse(FieldPosition::DayOfWeek, weekday, expression)?,
         })
     }
 
@@ -183,8 +169,9 @@ impl CronExpression {
     /// # Errors
     ///
     /// Returns [`CronTranslatorError::ParseError`] if a `Once` month is outside `1..=12` or a
-    /// `Once` weekday is outside `0..=7`, or [`CronTranslatorError::MissingTranslation`] if a
-    /// required template (such as `connector.and`) is absent from `translations`.
+    /// `Once` weekday is outside `0..=7`; [`CronTranslatorError::MissingTranslation`] if a
+    /// required template (such as `connector.and`) is absent from `translations`; and
+    /// [`CronTranslatorError::MissingPluralForm`] if a plural token lacks the form its count needs.
     pub fn translate(
         &self,
         translations: &Translations,
@@ -213,18 +200,18 @@ impl CronExpression {
         time_format_24h: bool,
     ) -> Result<Option<String>, CronTranslatorError> {
         match position {
-            FieldPosition::Minute => Ok(self.translate_minute(translations)),
-            FieldPosition::Hour => Ok(self.translate_hour(translations, time_format_24h)),
+            FieldPosition::Minute => self.translate_minute(translations),
+            FieldPosition::Hour => self.translate_hour(translations, time_format_24h),
             FieldPosition::DayOfMonth => self.translate_day(dropped, translations),
             FieldPosition::Month => self.translate_month(translations),
             FieldPosition::DayOfWeek => self.translate_weekday(dropped, translations),
         }
     }
 
-    fn translate_minute(&self, translations: &Translations) -> Option<String> {
+    fn translate_minute(&self, translations: &Translations) -> Result<Option<String>, CronTranslatorError> {
         let f = translations.fields();
-        match self.minute.cron_type {
-            CronType::Every => Some(translations.render_template(&f.minutes_every, &[])),
+        Ok(match self.minute.cron_type {
+            CronType::Every => Some(translations.render_template(&f.minutes_every, &[])?),
             CronType::Increment { increment, count } => {
                 let inc_s = increment.to_string();
                 if count > 1 {
@@ -232,27 +219,31 @@ impl CronExpression {
                     Some(translations.render_template(
                         &f.minutes_times_per_increment,
                         &[("times", &times), ("increment", &inc_s)],
-                    ))
+                    )?)
                 } else {
-                    Some(translations.render_template(&f.minutes_increment, &[("increment", &inc_s)]))
+                    Some(translations.render_template(&f.minutes_increment, &[("increment", &inc_s)])?)
                 }
             }
             CronType::Multiple { count } => {
                 let times = translations.times().format(count, GrammaticalCase::Nominative);
-                Some(translations.render_template(&f.minutes_multiple, &[("times", &times)]))
+                Some(translations.render_template(&f.minutes_multiple, &[("times", &times)])?)
             }
             CronType::Once { .. } => None,
-        }
+        })
     }
 
-    fn translate_hour(&self, translations: &Translations, time_format_24h: bool) -> Option<String> {
+    fn translate_hour(
+        &self,
+        translations: &Translations,
+        time_format_24h: bool,
+    ) -> Result<Option<String>, CronTranslatorError> {
         let f = translations.fields();
-        match self.hour.cron_type {
+        Ok(match self.hour.cron_type {
             CronType::Every => {
                 if self.minute.cron_type.is_once() {
-                    Some(translations.render_template(&f.hours_once_an_hour, &[]))
+                    Some(translations.render_template(&f.hours_once_an_hour, &[])?)
                 } else {
-                    Some(translations.render_template(&f.hours_every, &[]))
+                    Some(translations.render_template(&f.hours_every, &[])?)
                 }
             }
             CronType::Increment { increment, count } => {
@@ -262,34 +253,34 @@ impl CronExpression {
                     Some(translations.render_template(
                         &f.hours_times_per_increment,
                         &[("times", &times), ("increment", &inc_s)],
-                    ))
+                    )?)
                 } else if count > 1 {
                     let count_s = count.to_string();
                     Some(translations.render_template(
                         &f.hours_multiple_per_increment,
                         &[("count", &count_s), ("increment", &inc_s)],
-                    ))
+                    )?)
                 } else if self.minute.cron_type.is_every() {
-                    Some(translations.render_template(&f.hours_increment_chained, &[("increment", &inc_s)]))
+                    Some(translations.render_template(&f.hours_increment_chained, &[("increment", &inc_s)])?)
                 } else {
-                    Some(translations.render_template(&f.hours_increment, &[("increment", &inc_s)]))
+                    Some(translations.render_template(&f.hours_increment, &[("increment", &inc_s)])?)
                 }
             }
             CronType::Multiple { count } => {
                 if self.minute.cron_type.is_once() {
                     let times = translations.times().format(count, GrammaticalCase::Nominative);
-                    Some(translations.render_template(&f.hours_times_per_day, &[("times", &times)]))
+                    Some(translations.render_template(&f.hours_times_per_day, &[("times", &times)])?)
                 } else {
                     let count_s = count.to_string();
-                    Some(translations.render_template(&f.hours_multiple_per_day, &[("count", &count_s)]))
+                    Some(translations.render_template(&f.hours_multiple_per_day, &[("count", &count_s)])?)
                 }
             }
             CronType::Once { value } => {
                 let minute_val = self.minute.cron_type.value();
-                let time = format_hour(value, minute_val, translations, time_format_24h);
-                Some(translations.render_template(&f.hours_once_at_time, &[("time", &time)]))
+                let time = format_hour(value, minute_val, translations, time_format_24h)?;
+                Some(translations.render_template(&f.hours_once_at_time, &[("time", &time)])?)
             }
-        }
+        })
     }
 
     fn translate_day(
@@ -305,15 +296,15 @@ impl CronExpression {
                     Ok(Some(translations.render_template(
                         &f.days_of_week_every,
                         &[("weekday", &weekday)],
-                    )))
+                    )?))
                 } else if self.weekday.is_discrete_list() {
                     let weekday = self.format_weekday_discrete_list(translations)?;
                     Ok(Some(translations.render_template(
                         &f.days_of_week_every,
                         &[("weekday", &weekday)],
-                    )))
+                    )?))
                 } else {
-                    Ok(Some(translations.render_template(&f.days_of_month_every, &[])))
+                    Ok(Some(translations.render_template(&f.days_of_month_every, &[])?))
                 }
             }
             CronType::Increment { increment, count } => {
@@ -323,12 +314,12 @@ impl CronExpression {
                     Ok(Some(translations.render_template(
                         &f.days_of_month_multiple_per_increment,
                         &[("count", &count_s), ("increment", &inc_s)],
-                    )))
+                    )?))
                 } else {
                     Ok(Some(translations.render_template(
                         &f.days_of_month_increment,
                         &[("increment", &inc_s)],
-                    )))
+                    )?))
                 }
             }
             CronType::Multiple { count } => {
@@ -336,7 +327,7 @@ impl CronExpression {
                 Ok(Some(translations.render_template(
                     &f.days_of_month_multiple_per_month,
                     &[("count", &count_s)],
-                )))
+                )?))
             }
             CronType::Once { .. } => {
                 let month_dropped = dropped[FieldPosition::Month as usize];
@@ -349,13 +340,14 @@ impl CronExpression {
                 if self.month.cron_type.is_every() && month_dropped {
                     let day = self.format_day(GrammaticalCase::Dative, translations);
                     return Ok(Some(
-                        translations.render_template(&f.days_of_month_every_on_day, &[("day", &day)]),
+                        translations.render_template(&f.days_of_month_every_on_day, &[("day", &day)])?,
                     ));
                 }
                 let day = self.format_day(GrammaticalCase::Nominative, translations);
-                Ok(Some(
-                    translations.render_template(&f.days_of_month_once_on_day, &[("day", &day)]),
-                ))
+                Ok(Some(translations.render_template(
+                    &f.days_of_month_once_on_day,
+                    &[("day", &day)],
+                )?))
             }
         }
     }
@@ -367,10 +359,10 @@ impl CronExpression {
                 if self.day.cron_type.is_once() {
                     let day = self.format_day(GrammaticalCase::Nominative, translations);
                     Ok(Some(
-                        translations.render_template(&f.months_every_on_day, &[("day", &day)]),
+                        translations.render_template(&f.months_every_on_day, &[("day", &day)])?,
                     ))
                 } else {
-                    Ok(Some(translations.render_template(&f.months_every, &[])))
+                    Ok(Some(translations.render_template(&f.months_every, &[])?))
                 }
             }
             CronType::Increment { increment, count } => {
@@ -381,12 +373,13 @@ impl CronExpression {
                     Ok(Some(translations.render_template(
                         &f.months_multiple_per_increment,
                         &[("count", &count_s), ("increment", &count_s)],
-                    )))
+                    )?))
                 } else {
                     let inc_s = increment.to_string();
-                    Ok(Some(
-                        translations.render_template(&f.months_increment, &[("increment", &inc_s)]),
-                    ))
+                    Ok(Some(translations.render_template(
+                        &f.months_increment,
+                        &[("increment", &inc_s)],
+                    )?))
                 }
             }
             CronType::Multiple { count } => {
@@ -394,7 +387,7 @@ impl CronExpression {
                 Ok(Some(translations.render_template(
                     &f.months_multiple_per_year,
                     &[("count", &count_s)],
-                )))
+                )?))
             }
             CronType::Once { .. } => {
                 let month = self.format_month(GrammaticalCase::Nominative, translations)?;
@@ -403,11 +396,12 @@ impl CronExpression {
                     Ok(Some(translations.render_template(
                         &f.months_once_on_day,
                         &[("month", &month), ("day", &day)],
-                    )))
+                    )?))
                 } else {
-                    Ok(Some(
-                        translations.render_template(&f.months_once_on_month, &[("month", &month)]),
-                    ))
+                    Ok(Some(translations.render_template(
+                        &f.months_once_on_month,
+                        &[("month", &month)],
+                    )?))
                 }
             }
         }
@@ -420,7 +414,7 @@ impl CronExpression {
     ) -> Result<Option<String>, CronTranslatorError> {
         let f = translations.fields();
         match self.weekday.cron_type {
-            CronType::Every => Ok(Some(translations.render_template(&f.years_every, &[]))),
+            CronType::Every => Ok(Some(translations.render_template(&f.years_every, &[])?)),
             CronType::Increment { increment, count } => {
                 let inc_s = increment.to_string();
                 if count > 1 {
@@ -428,12 +422,12 @@ impl CronExpression {
                     Ok(Some(translations.render_template(
                         &f.days_of_week_multiple_per_increment,
                         &[("count", &count_s), ("increment", &inc_s)],
-                    )))
+                    )?))
                 } else {
                     Ok(Some(translations.render_template(
                         &f.days_of_week_increment,
                         &[("increment", &inc_s)],
-                    )))
+                    )?))
                 }
             }
             CronType::Multiple { count } => {
@@ -445,7 +439,7 @@ impl CronExpression {
                 Ok(Some(translations.render_template(
                     &f.days_of_week_multiple_days_a_week,
                     &[("count", &count_s)],
-                )))
+                )?))
             }
             CronType::Once { .. } => {
                 let day_dropped = dropped[FieldPosition::DayOfMonth as usize];
@@ -453,9 +447,10 @@ impl CronExpression {
                     return Ok(None);
                 }
                 let day = self.format_weekday(GrammaticalCase::Dative, translations)?;
-                Ok(Some(
-                    translations.render_template(&f.days_of_week_once_on_day, &[("day", &day)]),
-                ))
+                Ok(Some(translations.render_template(
+                    &f.days_of_week_once_on_day,
+                    &[("day", &day)],
+                )?))
             }
         }
     }
@@ -499,8 +494,12 @@ impl CronExpression {
         translations: &Translations,
     ) -> Result<String, CronTranslatorError> {
         let mut day_names = Vec::new();
-        for part in self.weekday.raw.split(',') {
-            let day_value = part.parse::<i64>().unwrap_or(0);
+        for part in php_field(&self.weekday.raw).split(',') {
+            // PHP casts each day with `(int)`, so a number wider than 64 bits saturates there and
+            // falls outside the week like any other out-of-range day.
+            let Some(day_value) = parse_digits(part) else {
+                continue;
+            };
             let weekday = if day_value == 0 { 7 } else { day_value };
             if (1..=7).contains(&weekday) {
                 day_names.push(translations.days().format(weekday, GrammaticalCase::Nominative));
@@ -509,7 +508,7 @@ impl CronExpression {
 
         if day_names.len() > 1 {
             let connector_tpl = translations.connector_and()?;
-            let connector = translations.render_template(connector_tpl, &[]);
+            let connector = translations.render_template(connector_tpl, &[])?;
             if let Some(last_day) = day_names.pop() {
                 return Ok(format!("{} {} {}", day_names.join(", "), connector, last_day));
             }
@@ -568,26 +567,26 @@ fn format_hour(
     minute: Option<i64>,
     translations: &Translations,
     time_format_24h: bool,
-) -> String {
+) -> Result<String, CronTranslatorError> {
     if time_format_24h {
-        return match minute {
+        return Ok(match minute {
             Some(m) => format!("{value}:{}", format_minute(m)),
             None => format!("{value}:00"),
-        };
+        });
     }
 
     let f = translations.fields();
     let am_or_pm_tpl = if value < 12 { &f.times_am } else { &f.times_pm };
-    let am_or_pm = translations.render_template(am_or_pm_tpl, &[]);
+    let am_or_pm = translations.render_template(am_or_pm_tpl, &[])?;
     let hour = match value % 12 {
         0 => 12,
         h => h,
     };
 
-    match minute {
+    Ok(match minute {
         Some(m) => format!("{hour}:{}{am_or_pm}", format_minute(m)),
         None => format!("{hour}{am_or_pm}"),
-    }
+    })
 }
 
 fn is_php_empty(s: &str) -> bool {
