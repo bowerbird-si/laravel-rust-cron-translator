@@ -1,6 +1,6 @@
 tagline = "Rust port of lorisleiva/cron-translator: translate cron expressions into human-readable sentences across 20 locales."
 lead = "Turns five-field cron expressions and @-macros into localized human-readable sentences with 12-hour or 24-hour formatting, grammatical cases, and Slavic pluralization. Ships a framework-free core with all 20 locales embedded statically plus a Laravel for Rust service provider and validation rule. Verified against 561 PHP-generated fixtures."
-install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-cron-translator laravel-rust-cron-translator"
+install = "cargo add laravel-rust-cron-translator"
 
 [[feature]]
 title = "20 embedded locales"

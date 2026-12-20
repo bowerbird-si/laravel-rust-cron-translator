@@ -12,13 +12,13 @@ Install `laravel-rust-cron-translator`, translate five-field cron expressions an
 For a Laravel for Rust application:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-cron-translator laravel-rust-cron-translator
+cargo add laravel-rust-cron-translator
 ```
 
 For a CLI, worker, or library without Laravel:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-cron-translator laravel-rust-cron-translator-core
+cargo add laravel-rust-cron-translator-core
 ```
 
 ## Translate your first expressions
