@@ -1612,7 +1612,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-cron-translator"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "laravel-rust",
  "laravel-rust-cron-translator-core",
@@ -1622,7 +1622,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-cron-translator-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",

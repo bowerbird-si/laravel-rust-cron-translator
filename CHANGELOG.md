@@ -6,6 +6,16 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+### Added
+
+- Mutable accessors (`days_mut`, `months_mut`, `ordinals_mut`, `times_mut`) and builder setters (`with_days`, `with_months`, `with_ordinals`, `with_times`) on `Translations`, plus `CountableTable::flat`, `cased`, `table`, `table_mut`, `set` and `FlatCountable::entries`, `default_template`, `set`, `set_default_template` so consumers can inspect and override countable tables (closes #9).
+
+### Changed
+
+- Replaced hand-written fixture counts in `README.md`, `docs/index.md`, `docs/home.toml`, and `docs/migrating-from-php.md` with references to the generated parity table, and noted the `MAX_EXPRESSION_LEN` difference alongside the Go twin in `README.md`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

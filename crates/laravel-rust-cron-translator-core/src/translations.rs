@@ -54,6 +54,52 @@ impl FlatCountable {
         }
     }
 
+    fn make_owned(&mut self) -> &mut Vec<(i64, Cow<'static, str>)> {
+        if let Some(entries) = self.static_entries.take() {
+            let owned = entries.iter().map(|(k, v)| (*k, Cow::Borrowed(*v))).collect();
+            self.entries = Cow::Owned(owned);
+        }
+        self.entries.to_mut()
+    }
+
+    /// Iterate over all `(number, text)` entries defined in this table.
+    pub fn entries(&self) -> impl Iterator<Item = (i64, &str)> + '_ {
+        let static_iter = self
+            .static_entries
+            .into_iter()
+            .flat_map(|entries| entries.iter().map(|(k, v)| (*k, *v)));
+        let owned_iter = if self.static_entries.is_none() {
+            Some(self.entries.iter().map(|(k, v)| (*k, v.as_ref())))
+        } else {
+            None
+        }
+        .into_iter()
+        .flatten();
+        static_iter.chain(owned_iter)
+    }
+
+    /// Return the optional `:number` default fallback template.
+    #[must_use]
+    pub fn default_template(&self) -> Option<&str> {
+        self.default.as_deref()
+    }
+
+    /// Insert or replace the localized text for `number`.
+    pub fn set(&mut self, number: i64, value: impl Into<String>) {
+        let owned = self.make_owned();
+        let value = Cow::Owned(value.into());
+        if let Some((_, existing)) = owned.iter_mut().find(|(k, _)| *k == number) {
+            *existing = value;
+        } else {
+            owned.push((number, value));
+        }
+    }
+
+    /// Set or clear the optional `:number` default fallback template.
+    pub fn set_default_template(&mut self, default: Option<impl Into<String>>) {
+        self.default = default.map(|s| Cow::Owned(s.into()));
+    }
+
     fn lookup(&self, number: i64) -> Option<&str> {
         if let Some(entries) = self.static_entries {
             if let Some((_, val)) = entries.iter().find(|(k, _)| *k == number) {
@@ -82,6 +128,46 @@ pub enum CountableTable {
 }
 
 impl CountableTable {
+    /// Create a case-insensitive countable table from a [`FlatCountable`].
+    #[must_use]
+    pub const fn flat(table: FlatCountable) -> Self {
+        Self::Flat(table)
+    }
+
+    /// Create a cased countable table with distinct nominative and dative forms.
+    #[must_use]
+    pub const fn cased(nominative: FlatCountable, dative: FlatCountable) -> Self {
+        Self::Cased { nominative, dative }
+    }
+
+    /// Access the underlying [`FlatCountable`] for `case`.
+    #[must_use]
+    pub const fn table(&self, case: GrammaticalCase) -> &FlatCountable {
+        match self {
+            Self::Flat(flat) => flat,
+            Self::Cased { nominative, dative } => match case {
+                GrammaticalCase::Nominative => nominative,
+                GrammaticalCase::Dative => dative,
+            },
+        }
+    }
+
+    /// Mutably access the underlying [`FlatCountable`] for `case`.
+    pub const fn table_mut(&mut self, case: GrammaticalCase) -> &mut FlatCountable {
+        match self {
+            Self::Flat(flat) => flat,
+            Self::Cased { nominative, dative } => match case {
+                GrammaticalCase::Nominative => nominative,
+                GrammaticalCase::Dative => dative,
+            },
+        }
+    }
+
+    /// Insert or replace the localized text for `number` in `case`.
+    pub fn set(&mut self, number: i64, case: GrammaticalCase, value: impl Into<String>) {
+        self.table_mut(case).set(number, value);
+    }
+
     const fn from_static(s: StaticCountable) -> Self {
         match s {
             StaticCountable::Flat(flat) => Self::Flat(FlatCountable::from_static(flat)),
@@ -312,10 +398,34 @@ impl Translations {
         &self.days
     }
 
+    /// Mutably access the localized weekday table (`days.php`) for customization.
+    pub fn days_mut(&mut self) -> &mut CountableTable {
+        &mut self.days
+    }
+
+    /// Return a new bundle with the weekday table (`days.php`) replaced.
+    #[must_use]
+    pub fn with_days(mut self, days: CountableTable) -> Self {
+        self.days = days;
+        self
+    }
+
     /// Access the localized month table (`months.php`).
     #[must_use]
     pub fn months(&self) -> &CountableTable {
         &self.months
+    }
+
+    /// Mutably access the localized month table (`months.php`) for customization.
+    pub fn months_mut(&mut self) -> &mut CountableTable {
+        &mut self.months
+    }
+
+    /// Return a new bundle with the month table (`months.php`) replaced.
+    #[must_use]
+    pub fn with_months(mut self, months: CountableTable) -> Self {
+        self.months = months;
+        self
     }
 
     /// Access the localized ordinal table (`ordinals.php`).
@@ -324,10 +434,34 @@ impl Translations {
         &self.ordinals
     }
 
+    /// Mutably access the localized ordinal table (`ordinals.php`) for customization.
+    pub fn ordinals_mut(&mut self) -> &mut CountableTable {
+        &mut self.ordinals
+    }
+
+    /// Return a new bundle with the ordinal table (`ordinals.php`) replaced.
+    #[must_use]
+    pub fn with_ordinals(mut self, ordinals: CountableTable) -> Self {
+        self.ordinals = ordinals;
+        self
+    }
+
     /// Access the localized repetition table (`times.php`).
     #[must_use]
     pub fn times(&self) -> &CountableTable {
         &self.times
+    }
+
+    /// Mutably access the localized repetition table (`times.php`) for customization.
+    pub fn times_mut(&mut self) -> &mut CountableTable {
+        &mut self.times
+    }
+
+    /// Return a new bundle with the repetition table (`times.php`) replaced.
+    #[must_use]
+    pub fn with_times(mut self, times: CountableTable) -> Self {
+        self.times = times;
+        self
     }
 
     /// Access the localized field templates (`fields.php`).
@@ -395,4 +529,67 @@ impl Translations {
 #[must_use]
 pub const fn supported_locales() -> &'static [&'static str] {
     SUPPORTED_LOCALES
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::translate_with_translations;
+
+    #[test]
+    fn countable_table_read_and_override_flat_and_cased() {
+        let mut en = Translations::builtin("en").unwrap_or_else(|e| panic!("builtin en: {e}"));
+        let entries: Vec<(i64, &str)> = en.days().table(GrammaticalCase::Nominative).entries().collect();
+        assert_eq!(entries.len(), 7);
+        assert!(entries.contains(&(1, "Monday")));
+        assert_eq!(
+            en.days().table(GrammaticalCase::Nominative).default_template(),
+            None
+        );
+        assert_eq!(
+            en.ordinals()
+                .table(GrammaticalCase::Nominative)
+                .default_template(),
+            Some(":numberth")
+        );
+
+        en.days_mut().set(1, GrammaticalCase::Nominative, "Mon");
+        en.months_mut().set(1, GrammaticalCase::Nominative, "Jan");
+        en.ordinals_mut()
+            .table_mut(GrammaticalCase::Nominative)
+            .set_default_template(Some("#:number"));
+        en.times_mut().set(2, GrammaticalCase::Nominative, "2x");
+
+        let updated_entries: Vec<(i64, &str)> =
+            en.days().table(GrammaticalCase::Nominative).entries().collect();
+        assert!(updated_entries.contains(&(1, "Mon")));
+        assert_eq!(
+            en.ordinals()
+                .table(GrammaticalCase::Nominative)
+                .default_template(),
+            Some("#:number")
+        );
+        assert_eq!(
+            translate_with_translations("0 9 * * 1", &en, false).unwrap_or_else(|e| panic!("{e}")),
+            "Every Mon at 9:00am"
+        );
+        assert_eq!(
+            translate_with_translations("0 0 1 1 *", &en, false).unwrap_or_else(|e| panic!("{e}")),
+            "Every year on Jan the 1st at 12:00am"
+        );
+
+        let replaced = en.with_days(CountableTable::flat(FlatCountable::new(
+            vec![(1, "CustomMon".to_owned())],
+            Some("Day :number".to_owned()),
+        )));
+        assert_eq!(
+            translate_with_translations("0 9 * * 1", &replaced, false).unwrap_or_else(|e| panic!("{e}")),
+            "Every CustomMon at 9:00am"
+        );
+
+        let mut ru = Translations::builtin("ru").unwrap_or_else(|e| panic!("builtin ru: {e}"));
+        ru.days_mut().set(1, GrammaticalCase::Dative, "понед.");
+        assert_eq!(ru.days().format(1, GrammaticalCase::Dative), "понед.");
+        assert_ne!(ru.days().format(1, GrammaticalCase::Nominative), "понед.");
+    }
 }
