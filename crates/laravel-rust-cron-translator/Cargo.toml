@@ -16,7 +16,7 @@ authors.workspace = true
 
 [dependencies]
 laravel-rust.workspace = true
-laravel-rust-cron-translator-core = { version = "0.1.1", path = "../laravel-rust-cron-translator-core" }
+laravel-rust-cron-translator-core = { version = "0.2.0", path = "../laravel-rust-cron-translator-core" }
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }

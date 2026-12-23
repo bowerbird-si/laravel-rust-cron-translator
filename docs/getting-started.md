@@ -5,7 +5,7 @@ Install `laravel-rust-cron-translator`, translate five-field cron expressions an
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.4 if you use the adapter crate; `laravel-rust-cron-translator-core` has no framework dependency.
+- `laravel-rust` 0.5 if you use the adapter crate; `laravel-rust-cron-translator-core` has no framework dependency.
 
 ## Install
 

@@ -6,13 +6,13 @@
 
 Rust port of [`lorisleiva/cron-translator`](https://github.com/lorisleiva/cron-translator): translate cron expressions into human-readable sentences across 20 locales.
 
-It ships two crates: `laravel-rust-cron-translator-core` for framework-free translation with all 20 locales embedded statically, and `laravel-rust-cron-translator` for Laravel for Rust 0.4 service-provider setup and validation. Output is verified against the shared PHP 8.5 conformance suite (see the parity table below).
+It ships two crates: `laravel-rust-cron-translator-core` for framework-free translation with all 20 locales embedded statically, and `laravel-rust-cron-translator` for Laravel for Rust 0.5 service-provider setup and validation. Output is verified against the shared PHP 8.5 conformance suite (see the parity table below).
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-cron-translator = "0.1"
+laravel-rust-cron-translator = "0.2"
 ```
 
 ```rust
@@ -77,7 +77,7 @@ Register `CronTranslatorServiceProvider` in your application builder to set a de
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-cron-translator` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-cron-translator` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-cron-translator-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
